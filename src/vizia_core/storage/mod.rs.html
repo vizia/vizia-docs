@@ -291,7 +291,7 @@
 <a href=#291 id=291 data-nosnippet>291</a>        <span class="kw">let </span>animation = Animation::new(<span class="number">0</span>, <span class="number">0</span>);
 <a href=#292 id=292 data-nosnippet>292</a>        play_held(<span class="kw-2">&amp;mut </span>store, parent, animation, <span class="number">10.0</span>, start, Duration::from_secs(<span class="number">1</span>));
 <a href=#293 id=293 data-nosnippet>293</a>        store.inherit_inline(child, parent);
-<a href=#294 id=294 data-nosnippet>294</a>        <span class="comment">// Playing it again keeps the first state, which ends first.
+<a href=#294 id=294 data-nosnippet>294</a>        <span class="comment">// Playing it again replaces the first state, which ends first.
 <a href=#295 id=295 data-nosnippet>295</a>        </span>store.play_animation(parent, animation, start, Duration::from_secs(<span class="number">60</span>), Duration::ZERO);
 <a href=#296 id=296 data-nosnippet>296</a>
 <a href=#297 id=297 data-nosnippet>297</a>        <span class="kw">let </span>later = start + Duration::from_secs(<span class="number">2</span>);
@@ -378,53 +378,69 @@
 <a href=#378 id=378 data-nosnippet>378</a>    }
 <a href=#379 id=379 data-nosnippet>379</a>
 <a href=#380 id=380 data-nosnippet>380</a>    <span class="attr">#[test]
-<a href=#381 id=381 data-nosnippet>381</a>    </span><span class="kw">fn </span>removing_an_entity_with_a_restarted_animation_drops_it_from_both_states() {
-<a href=#382 id=382 data-nosnippet>382</a>        <span class="kw">let </span>(removed, other) = (Entity::new(<span class="number">1</span>, <span class="number">0</span>), Entity::new(<span class="number">2</span>, <span class="number">0</span>));
+<a href=#381 id=381 data-nosnippet>381</a>    </span><span class="kw">fn </span>stopping_a_restarted_animation_stops_it() {
+<a href=#382 id=382 data-nosnippet>382</a>        <span class="kw">let </span>entity = Entity::new(<span class="number">1</span>, <span class="number">0</span>);
 <a href=#383 id=383 data-nosnippet>383</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
-<a href=#384 id=384 data-nosnippet>384</a>        <span class="kw">let </span>start = Instant::now();
-<a href=#385 id=385 data-nosnippet>385</a>        <span class="kw">let </span>animation = Animation::new(<span class="number">0</span>, <span class="number">0</span>);
-<a href=#386 id=386 data-nosnippet>386</a>        play_held(<span class="kw-2">&amp;mut </span>store, removed, animation, <span class="number">10.0</span>, start, Duration::from_secs(<span class="number">1</span>));
-<a href=#387 id=387 data-nosnippet>387</a>        <span class="comment">// Playing it again keeps the first state, which still lists the entity.
-<a href=#388 id=388 data-nosnippet>388</a>        </span>store.play_animation(removed, animation, start, Duration::from_secs(<span class="number">60</span>), Duration::ZERO);
-<a href=#389 id=389 data-nosnippet>389</a>        play_held(<span class="kw-2">&amp;mut </span>store, other, Animation::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">5.0</span>, start, Duration::from_secs(<span class="number">60</span>));
-<a href=#390 id=390 data-nosnippet>390</a>
-<a href=#391 id=391 data-nosnippet>391</a>        store.remove(removed);
-<a href=#392 id=392 data-nosnippet>392</a>        <span class="kw">let </span>later = start + Duration::from_secs(<span class="number">2</span>);
-<a href=#393 id=393 data-nosnippet>393</a>        store.tick(later);
-<a href=#394 id=394 data-nosnippet>394</a>        <span class="macro">assert_eq!</span>(store.tick(later), [other]);
-<a href=#395 id=395 data-nosnippet>395</a>    }
-<a href=#396 id=396 data-nosnippet>396</a>
-<a href=#397 id=397 data-nosnippet>397</a>    <span class="attr">#[test]
-<a href=#398 id=398 data-nosnippet>398</a>    </span><span class="kw">fn </span>a_rule_on_an_inheriting_descendant_replaces_an_ancestor_animation() {
-<a href=#399 id=399 data-nosnippet>399</a>        <span class="kw">let </span>(parent, child) = (Entity::new(<span class="number">1</span>, <span class="number">0</span>), Entity::new(<span class="number">2</span>, <span class="number">0</span>));
-<a href=#400 id=400 data-nosnippet>400</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
-<a href=#401 id=401 data-nosnippet>401</a>        <span class="kw">let </span>variables = hashbrown::HashMap::new();
-<a href=#402 id=402 data-nosnippet>402</a>        store.insert_rule(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">30.0</span>);
-<a href=#403 id=403 data-nosnippet>403</a>        store.insert_rule(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">40.0</span>);
-<a href=#404 id=404 data-nosnippet>404</a>        store.link(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
-<a href=#405 id=405 data-nosnippet>405</a>        play(<span class="kw-2">&amp;mut </span>store, parent);
-<a href=#406 id=406 data-nosnippet>406</a>        <span class="macro">assert!</span>(store.inherit_shared(child, parent));
-<a href=#407 id=407 data-nosnippet>407</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">10.0</span>));
-<a href=#408 id=408 data-nosnippet>408</a>        store.link(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
-<a href=#409 id=409 data-nosnippet>409</a>        <span class="macro">assert!</span>(store.inherit_shared(child, parent));
-<a href=#410 id=410 data-nosnippet>410</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">40.0</span>));
+<a href=#384 id=384 data-nosnippet>384</a>        store.insert(entity, <span class="number">20.0</span>);
+<a href=#385 id=385 data-nosnippet>385</a>        <span class="kw">let </span>start = Instant::now();
+<a href=#386 id=386 data-nosnippet>386</a>        <span class="kw">let </span>animation = Animation::new(<span class="number">0</span>, <span class="number">0</span>);
+<a href=#387 id=387 data-nosnippet>387</a>        play_held(<span class="kw-2">&amp;mut </span>store, entity, animation, <span class="number">10.0</span>, start, Duration::from_secs(<span class="number">60</span>));
+<a href=#388 id=388 data-nosnippet>388</a>        store.play_animation(entity, animation, start, Duration::from_secs(<span class="number">60</span>), Duration::ZERO);
+<a href=#389 id=389 data-nosnippet>389</a>
+<a href=#390 id=390 data-nosnippet>390</a>        store.stop_animation(entity, animation);
+<a href=#391 id=391 data-nosnippet>391</a>        store.tick(start);
+<a href=#392 id=392 data-nosnippet>392</a>        <span class="macro">assert_eq!</span>(store.get(entity), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">20.0</span>));
+<a href=#393 id=393 data-nosnippet>393</a>        <span class="macro">assert!</span>(!store.has_active_animation(entity, animation));
+<a href=#394 id=394 data-nosnippet>394</a>    }
+<a href=#395 id=395 data-nosnippet>395</a>
+<a href=#396 id=396 data-nosnippet>396</a>    <span class="attr">#[test]
+<a href=#397 id=397 data-nosnippet>397</a>    </span><span class="kw">fn </span>removing_an_entity_with_a_restarted_animation_stops_reporting_it() {
+<a href=#398 id=398 data-nosnippet>398</a>        <span class="kw">let </span>(removed, other) = (Entity::new(<span class="number">1</span>, <span class="number">0</span>), Entity::new(<span class="number">2</span>, <span class="number">0</span>));
+<a href=#399 id=399 data-nosnippet>399</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
+<a href=#400 id=400 data-nosnippet>400</a>        <span class="kw">let </span>start = Instant::now();
+<a href=#401 id=401 data-nosnippet>401</a>        <span class="kw">let </span>animation = Animation::new(<span class="number">0</span>, <span class="number">0</span>);
+<a href=#402 id=402 data-nosnippet>402</a>        play_held(<span class="kw-2">&amp;mut </span>store, removed, animation, <span class="number">10.0</span>, start, Duration::from_secs(<span class="number">1</span>));
+<a href=#403 id=403 data-nosnippet>403</a>        <span class="comment">// Playing it again replaces the first state, which still runs.
+<a href=#404 id=404 data-nosnippet>404</a>        </span>store.play_animation(removed, animation, start, Duration::from_secs(<span class="number">60</span>), Duration::ZERO);
+<a href=#405 id=405 data-nosnippet>405</a>        play_held(<span class="kw-2">&amp;mut </span>store, other, Animation::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">5.0</span>, start, Duration::from_secs(<span class="number">60</span>));
+<a href=#406 id=406 data-nosnippet>406</a>
+<a href=#407 id=407 data-nosnippet>407</a>        store.remove(removed);
+<a href=#408 id=408 data-nosnippet>408</a>        <span class="kw">let </span>later = start + Duration::from_secs(<span class="number">2</span>);
+<a href=#409 id=409 data-nosnippet>409</a>        store.tick(later);
+<a href=#410 id=410 data-nosnippet>410</a>        <span class="macro">assert_eq!</span>(store.tick(later), [other]);
 <a href=#411 id=411 data-nosnippet>411</a>    }
 <a href=#412 id=412 data-nosnippet>412</a>
 <a href=#413 id=413 data-nosnippet>413</a>    <span class="attr">#[test]
-<a href=#414 id=414 data-nosnippet>414</a>    </span><span class="kw">fn </span>resolved_variable_link_promotes_an_inherited_rule_to_explicit() {
-<a href=#415 id=415 data-nosnippet>415</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
-<a href=#416 id=416 data-nosnippet>416</a>        <span class="kw">let </span>parent = Entity::new(<span class="number">1</span>, <span class="number">0</span>);
-<a href=#417 id=417 data-nosnippet>417</a>        <span class="kw">let </span>child = Entity::new(<span class="number">2</span>, <span class="number">0</span>);
-<a href=#418 id=418 data-nosnippet>418</a>        <span class="kw">let </span>variables = hashbrown::HashMap::new();
-<a href=#419 id=419 data-nosnippet>419</a>        store.insert_rule(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">30.0</span>);
-<a href=#420 id=420 data-nosnippet>420</a>        store.insert_rule(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">40.0</span>);
-<a href=#421 id=421 data-nosnippet>421</a>        store.link_with_resolved(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
+<a href=#414 id=414 data-nosnippet>414</a>    </span><span class="kw">fn </span>a_rule_on_an_inheriting_descendant_replaces_an_ancestor_animation() {
+<a href=#415 id=415 data-nosnippet>415</a>        <span class="kw">let </span>(parent, child) = (Entity::new(<span class="number">1</span>, <span class="number">0</span>), Entity::new(<span class="number">2</span>, <span class="number">0</span>));
+<a href=#416 id=416 data-nosnippet>416</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
+<a href=#417 id=417 data-nosnippet>417</a>        <span class="kw">let </span>variables = hashbrown::HashMap::new();
+<a href=#418 id=418 data-nosnippet>418</a>        store.insert_rule(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">30.0</span>);
+<a href=#419 id=419 data-nosnippet>419</a>        store.insert_rule(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">40.0</span>);
+<a href=#420 id=420 data-nosnippet>420</a>        store.link(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
+<a href=#421 id=421 data-nosnippet>421</a>        play(<span class="kw-2">&amp;mut </span>store, parent);
 <a href=#422 id=422 data-nosnippet>422</a>        <span class="macro">assert!</span>(store.inherit_shared(child, parent));
-<a href=#423 id=423 data-nosnippet>423</a>        <span class="macro">assert!</span>(store.link_with_resolved(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables));
-<a href=#424 id=424 data-nosnippet>424</a>        <span class="macro">assert!</span>(!store.link_with_resolved(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables));
-<a href=#425 id=425 data-nosnippet>425</a>        store.link_with_resolved(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
-<a href=#426 id=426 data-nosnippet>426</a>        <span class="macro">assert!</span>(!store.inherit_shared(child, parent));
-<a href=#427 id=427 data-nosnippet>427</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">30.0</span>));
-<a href=#428 id=428 data-nosnippet>428</a>    }
-<a href=#429 id=429 data-nosnippet>429</a>}
+<a href=#423 id=423 data-nosnippet>423</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">10.0</span>));
+<a href=#424 id=424 data-nosnippet>424</a>        store.link(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
+<a href=#425 id=425 data-nosnippet>425</a>        <span class="macro">assert!</span>(store.inherit_shared(child, parent));
+<a href=#426 id=426 data-nosnippet>426</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">40.0</span>));
+<a href=#427 id=427 data-nosnippet>427</a>    }
+<a href=#428 id=428 data-nosnippet>428</a>
+<a href=#429 id=429 data-nosnippet>429</a>    <span class="attr">#[test]
+<a href=#430 id=430 data-nosnippet>430</a>    </span><span class="kw">fn </span>resolved_variable_link_promotes_an_inherited_rule_to_explicit() {
+<a href=#431 id=431 data-nosnippet>431</a>        <span class="kw">let </span><span class="kw-2">mut </span>store = AnimatableVarSet::&lt;f32&gt;::default();
+<a href=#432 id=432 data-nosnippet>432</a>        <span class="kw">let </span>parent = Entity::new(<span class="number">1</span>, <span class="number">0</span>);
+<a href=#433 id=433 data-nosnippet>433</a>        <span class="kw">let </span>child = Entity::new(<span class="number">2</span>, <span class="number">0</span>);
+<a href=#434 id=434 data-nosnippet>434</a>        <span class="kw">let </span>variables = hashbrown::HashMap::new();
+<a href=#435 id=435 data-nosnippet>435</a>        store.insert_rule(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">30.0</span>);
+<a href=#436 id=436 data-nosnippet>436</a>        store.insert_rule(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">40.0</span>);
+<a href=#437 id=437 data-nosnippet>437</a>        store.link_with_resolved(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
+<a href=#438 id=438 data-nosnippet>438</a>        <span class="macro">assert!</span>(store.inherit_shared(child, parent));
+<a href=#439 id=439 data-nosnippet>439</a>        <span class="macro">assert!</span>(store.link_with_resolved(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables));
+<a href=#440 id=440 data-nosnippet>440</a>        <span class="macro">assert!</span>(!store.link_with_resolved(child, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">0</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables));
+<a href=#441 id=441 data-nosnippet>441</a>        store.link_with_resolved(parent, <span class="kw-2">&amp;</span>[(Rule::new(<span class="number">1</span>, <span class="number">0</span>), <span class="number">0</span>)], <span class="kw-2">&amp;</span>variables);
+<a href=#442 id=442 data-nosnippet>442</a>        <span class="macro">assert!</span>(!store.inherit_shared(child, parent));
+<a href=#443 id=443 data-nosnippet>443</a>        <span class="macro">assert_eq!</span>(store.get(child), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">30.0</span>));
+<a href=#444 id=444 data-nosnippet>444</a>    }
+<a href=#445 id=445 data-nosnippet>445</a>}
 </code></pre></div></section></main></body></html>

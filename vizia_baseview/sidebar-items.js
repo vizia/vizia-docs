@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["ApplicationError","FramePolicy","WindowScalePolicy"],"struct":["Application","ParentWindow","Window"]};
+window.SIDEBAR_ITEMS = {"enum":["ApplicationError","FramePolicy","WindowParentingPolicy","WindowScalePolicy"],"struct":["Application","ParentWindow","Window"]};

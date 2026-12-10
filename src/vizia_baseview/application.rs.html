@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/vizia_baseview/src/application.rs`."><title>application.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="vizia_baseview" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">vizia_baseview/</div>application.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span><span class="kw">crate</span>::window::ViziaWindow;
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/vizia_baseview/src/application.rs`."><title>application.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="vizia_baseview" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">vizia_baseview/</div>application.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span><span class="kw">crate</span>::window::ViziaWindow;
 <a href=#2 id=2 data-nosnippet>2</a><span class="kw">use </span><span class="kw">crate</span>::window::{create_surface, user_scaled_size};
 <a href=#3 id=3 data-nosnippet>3</a><span class="kw">use </span><span class="kw">crate</span>::window_settings::{FramePolicy, WindowParentingPolicy, WindowScalePolicy};
 <a href=#4 id=4 data-nosnippet>4</a><span class="kw">use </span>baseview::{Window, WindowContext};
@@ -597,336 +597,431 @@
 <a href=#597 id=597 data-nosnippet>597</a>                    <span class="self">self</span>.cx.emit_origin(WindowEvent::MouseLeave);
 <a href=#598 id=598 data-nosnippet>598</a>                }
 <a href=#599 id=599 data-nosnippet>599</a>
-<a href=#600 id=600 data-nosnippet>600</a>                baseview::MouseEvent::DragDropped { modifiers, data, .. } =&gt; {
-<a href=#601 id=601 data-nosnippet>601</a>                    update_modifiers(modifiers);
-<a href=#602 id=602 data-nosnippet>602</a>
-<a href=#603 id=603 data-nosnippet>603</a>                    <span class="kw">if let </span>baseview::DropData::Files(files) = data {
-<a href=#604 id=604 data-nosnippet>604</a>                        <span class="kw">for </span>file <span class="kw">in </span>files {
-<a href=#605 id=605 data-nosnippet>605</a>                            <span class="comment">// Try mimic vizia winit drop handling
-<a href=#606 id=606 data-nosnippet>606</a>                            </span><span class="self">self</span>.cx.emit_window_event(
-<a href=#607 id=607 data-nosnippet>607</a>                                Entity::root(),
-<a href=#608 id=608 data-nosnippet>608</a>                                WindowEvent::Drop(DropData::File(file)),
-<a href=#609 id=609 data-nosnippet>609</a>                            );
-<a href=#610 id=610 data-nosnippet>610</a>                        }
-<a href=#611 id=611 data-nosnippet>611</a>                    }
-<a href=#612 id=612 data-nosnippet>612</a>                }
-<a href=#613 id=613 data-nosnippet>613</a>
-<a href=#614 id=614 data-nosnippet>614</a>                <span class="comment">// Vizia winit discard HoveredFile | HoveredFileCancelled
-<a href=#615 id=615 data-nosnippet>615</a>                // so we mirror the behavior on baseview.
-<a href=#616 id=616 data-nosnippet>616</a>                </span>baseview::MouseEvent::DragEntered { .. }
-<a href=#617 id=617 data-nosnippet>617</a>                | baseview::MouseEvent::DragLeft
-<a href=#618 id=618 data-nosnippet>618</a>                | baseview::MouseEvent::DragMoved { .. } =&gt; {}
-<a href=#619 id=619 data-nosnippet>619</a>
-<a href=#620 id=620 data-nosnippet>620</a>                <span class="kw">_ </span>=&gt; {}
-<a href=#621 id=621 data-nosnippet>621</a>            },
-<a href=#622 id=622 data-nosnippet>622</a>            baseview::Event::Keyboard(event) =&gt; {
-<a href=#623 id=623 data-nosnippet>623</a>                <span class="kw">let </span>(s, pressed) = <span class="kw">match </span>event.state {
-<a href=#624 id=624 data-nosnippet>624</a>                    vizia_input::KeyState::Down =&gt; (MouseButtonState::Pressed, <span class="bool-val">true</span>),
-<a href=#625 id=625 data-nosnippet>625</a>                    vizia_input::KeyState::Up =&gt; (MouseButtonState::Released, <span class="bool-val">false</span>),
-<a href=#626 id=626 data-nosnippet>626</a>                };
-<a href=#627 id=627 data-nosnippet>627</a>
-<a href=#628 id=628 data-nosnippet>628</a>                <span class="kw">match </span>event.code {
-<a href=#629 id=629 data-nosnippet>629</a>                    Code::ShiftLeft | Code::ShiftRight =&gt; {
-<a href=#630 id=630 data-nosnippet>630</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::SHIFT, pressed)
-<a href=#631 id=631 data-nosnippet>631</a>                    }
-<a href=#632 id=632 data-nosnippet>632</a>                    Code::ControlLeft | Code::ControlRight =&gt; {
-<a href=#633 id=633 data-nosnippet>633</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::CTRL, pressed)
-<a href=#634 id=634 data-nosnippet>634</a>                    }
-<a href=#635 id=635 data-nosnippet>635</a>                    Code::AltLeft | Code::AltRight =&gt; {
-<a href=#636 id=636 data-nosnippet>636</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::ALT, pressed)
-<a href=#637 id=637 data-nosnippet>637</a>                    }
-<a href=#638 id=638 data-nosnippet>638</a>                    Code::MetaLeft | Code::MetaRight =&gt; {
-<a href=#639 id=639 data-nosnippet>639</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::SUPER, pressed)
-<a href=#640 id=640 data-nosnippet>640</a>                    }
-<a href=#641 id=641 data-nosnippet>641</a>                    <span class="kw">_ </span>=&gt; (),
-<a href=#642 id=642 data-nosnippet>642</a>                }
+<a href=#600 id=600 data-nosnippet>600</a>                baseview::MouseEvent::DragEntered { modifiers, .. }
+<a href=#601 id=601 data-nosnippet>601</a>                | baseview::MouseEvent::DragMoved { modifiers, .. }
+<a href=#602 id=602 data-nosnippet>602</a>                | baseview::MouseEvent::DragDropped { modifiers, .. } =&gt; {
+<a href=#603 id=603 data-nosnippet>603</a>                    update_modifiers(modifiers);
+<a href=#604 id=604 data-nosnippet>604</a>                    handle_file_drag(<span class="kw-2">&amp;mut </span><span class="self">self</span>.cx, event);
+<a href=#605 id=605 data-nosnippet>605</a>                }
+<a href=#606 id=606 data-nosnippet>606</a>
+<a href=#607 id=607 data-nosnippet>607</a>                baseview::MouseEvent::DragLeft =&gt; handle_file_drag(<span class="kw-2">&amp;mut </span><span class="self">self</span>.cx, event),
+<a href=#608 id=608 data-nosnippet>608</a>
+<a href=#609 id=609 data-nosnippet>609</a>                <span class="kw">_ </span>=&gt; {}
+<a href=#610 id=610 data-nosnippet>610</a>            },
+<a href=#611 id=611 data-nosnippet>611</a>            baseview::Event::Keyboard(event) =&gt; {
+<a href=#612 id=612 data-nosnippet>612</a>                <span class="kw">let </span>(s, pressed) = <span class="kw">match </span>event.state {
+<a href=#613 id=613 data-nosnippet>613</a>                    vizia_input::KeyState::Down =&gt; (MouseButtonState::Pressed, <span class="bool-val">true</span>),
+<a href=#614 id=614 data-nosnippet>614</a>                    vizia_input::KeyState::Up =&gt; (MouseButtonState::Released, <span class="bool-val">false</span>),
+<a href=#615 id=615 data-nosnippet>615</a>                };
+<a href=#616 id=616 data-nosnippet>616</a>
+<a href=#617 id=617 data-nosnippet>617</a>                <span class="kw">match </span>event.code {
+<a href=#618 id=618 data-nosnippet>618</a>                    Code::ShiftLeft | Code::ShiftRight =&gt; {
+<a href=#619 id=619 data-nosnippet>619</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::SHIFT, pressed)
+<a href=#620 id=620 data-nosnippet>620</a>                    }
+<a href=#621 id=621 data-nosnippet>621</a>                    Code::ControlLeft | Code::ControlRight =&gt; {
+<a href=#622 id=622 data-nosnippet>622</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::CTRL, pressed)
+<a href=#623 id=623 data-nosnippet>623</a>                    }
+<a href=#624 id=624 data-nosnippet>624</a>                    Code::AltLeft | Code::AltRight =&gt; {
+<a href=#625 id=625 data-nosnippet>625</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::ALT, pressed)
+<a href=#626 id=626 data-nosnippet>626</a>                    }
+<a href=#627 id=627 data-nosnippet>627</a>                    Code::MetaLeft | Code::MetaRight =&gt; {
+<a href=#628 id=628 data-nosnippet>628</a>                        <span class="self">self</span>.cx.modifiers().set(Modifiers::SUPER, pressed)
+<a href=#629 id=629 data-nosnippet>629</a>                    }
+<a href=#630 id=630 data-nosnippet>630</a>                    <span class="kw">_ </span>=&gt; (),
+<a href=#631 id=631 data-nosnippet>631</a>                }
+<a href=#632 id=632 data-nosnippet>632</a>
+<a href=#633 id=633 data-nosnippet>633</a>                <span class="kw">match </span>s {
+<a href=#634 id=634 data-nosnippet>634</a>                    MouseButtonState::Pressed =&gt; {
+<a href=#635 id=635 data-nosnippet>635</a>                        <span class="kw">if let </span>vizia_input::Key::Character(written) = <span class="kw-2">&amp;</span>event.key {
+<a href=#636 id=636 data-nosnippet>636</a>                            <span class="kw">for </span>chr <span class="kw">in </span>written.chars() {
+<a href=#637 id=637 data-nosnippet>637</a>                                <span class="self">self</span>.cx.emit_origin(WindowEvent::CharInput(chr));
+<a href=#638 id=638 data-nosnippet>638</a>                            }
+<a href=#639 id=639 data-nosnippet>639</a>                        }
+<a href=#640 id=640 data-nosnippet>640</a>
+<a href=#641 id=641 data-nosnippet>641</a>                        <span class="self">self</span>.cx.emit_origin(WindowEvent::KeyDown(event.code, <span class="prelude-val">Some</span>(event.key)));
+<a href=#642 id=642 data-nosnippet>642</a>                    }
 <a href=#643 id=643 data-nosnippet>643</a>
-<a href=#644 id=644 data-nosnippet>644</a>                <span class="kw">match </span>s {
-<a href=#645 id=645 data-nosnippet>645</a>                    MouseButtonState::Pressed =&gt; {
-<a href=#646 id=646 data-nosnippet>646</a>                        <span class="kw">if let </span>vizia_input::Key::Character(written) = <span class="kw-2">&amp;</span>event.key {
-<a href=#647 id=647 data-nosnippet>647</a>                            <span class="kw">for </span>chr <span class="kw">in </span>written.chars() {
-<a href=#648 id=648 data-nosnippet>648</a>                                <span class="self">self</span>.cx.emit_origin(WindowEvent::CharInput(chr));
-<a href=#649 id=649 data-nosnippet>649</a>                            }
-<a href=#650 id=650 data-nosnippet>650</a>                        }
-<a href=#651 id=651 data-nosnippet>651</a>
-<a href=#652 id=652 data-nosnippet>652</a>                        <span class="self">self</span>.cx.emit_origin(WindowEvent::KeyDown(event.code, <span class="prelude-val">Some</span>(event.key)));
-<a href=#653 id=653 data-nosnippet>653</a>                    }
-<a href=#654 id=654 data-nosnippet>654</a>
-<a href=#655 id=655 data-nosnippet>655</a>                    MouseButtonState::Released =&gt; {
-<a href=#656 id=656 data-nosnippet>656</a>                        <span class="self">self</span>.cx.emit_origin(WindowEvent::KeyUp(event.code, <span class="prelude-val">Some</span>(event.key)));
-<a href=#657 id=657 data-nosnippet>657</a>                    }
-<a href=#658 id=658 data-nosnippet>658</a>                }
-<a href=#659 id=659 data-nosnippet>659</a>            }
-<a href=#660 id=660 data-nosnippet>660</a>            baseview::Event::Window(event) =&gt; handle_window_event(<span class="kw-2">&amp;mut </span><span class="self">self</span>.cx, event),
-<a href=#661 id=661 data-nosnippet>661</a>            <span class="kw">_ </span>=&gt; {}
-<a href=#662 id=662 data-nosnippet>662</a>        }
-<a href=#663 id=663 data-nosnippet>663</a>
-<a href=#664 id=664 data-nosnippet>664</a>        status
-<a href=#665 id=665 data-nosnippet>665</a>    }
-<a href=#666 id=666 data-nosnippet>666</a>
-<a href=#667 id=667 data-nosnippet>667</a>    <span class="kw">pub fn </span>handle_resized(<span class="kw-2">&amp;mut </span><span class="self">self</span>, new_size: baseview::WindowSize) {
-<a href=#668 id=668 data-nosnippet>668</a>        <span class="kw">let </span>context =
-<a href=#669 id=669 data-nosnippet>669</a>            <span class="self">self</span>.window_context.gl_context().expect(<span class="string">"Window was created without OpenGL support"</span>);
-<a href=#670 id=670 data-nosnippet>670</a>        <span class="kw">unsafe </span>{ context.make_current() }.expect(<span class="string">"Failed to make GL context current"</span>);
+<a href=#644 id=644 data-nosnippet>644</a>                    MouseButtonState::Released =&gt; {
+<a href=#645 id=645 data-nosnippet>645</a>                        <span class="self">self</span>.cx.emit_origin(WindowEvent::KeyUp(event.code, <span class="prelude-val">Some</span>(event.key)));
+<a href=#646 id=646 data-nosnippet>646</a>                    }
+<a href=#647 id=647 data-nosnippet>647</a>                }
+<a href=#648 id=648 data-nosnippet>648</a>            }
+<a href=#649 id=649 data-nosnippet>649</a>            baseview::Event::Window(event) =&gt; handle_window_event(<span class="kw-2">&amp;mut </span><span class="self">self</span>.cx, event),
+<a href=#650 id=650 data-nosnippet>650</a>            <span class="kw">_ </span>=&gt; {}
+<a href=#651 id=651 data-nosnippet>651</a>        }
+<a href=#652 id=652 data-nosnippet>652</a>
+<a href=#653 id=653 data-nosnippet>653</a>        status
+<a href=#654 id=654 data-nosnippet>654</a>    }
+<a href=#655 id=655 data-nosnippet>655</a>
+<a href=#656 id=656 data-nosnippet>656</a>    <span class="kw">pub fn </span>handle_resized(<span class="kw-2">&amp;mut </span><span class="self">self</span>, new_size: baseview::WindowSize) {
+<a href=#657 id=657 data-nosnippet>657</a>        <span class="kw">let </span>context =
+<a href=#658 id=658 data-nosnippet>658</a>            <span class="self">self</span>.window_context.gl_context().expect(<span class="string">"Window was created without OpenGL support"</span>);
+<a href=#659 id=659 data-nosnippet>659</a>        <span class="kw">unsafe </span>{ context.make_current() }.expect(<span class="string">"Failed to make GL context current"</span>);
+<a href=#660 id=660 data-nosnippet>660</a>
+<a href=#661 id=661 data-nosnippet>661</a>        <span class="kw">let </span>fb_info = {
+<a href=#662 id=662 data-nosnippet>662</a>            <span class="kw">let </span><span class="kw-2">mut </span>fboid: GLint = <span class="number">0</span>;
+<a href=#663 id=663 data-nosnippet>663</a>            <span class="kw">unsafe </span>{ gl::GetIntegerv(gl::FRAMEBUFFER_BINDING, <span class="kw-2">&amp;mut </span>fboid) };
+<a href=#664 id=664 data-nosnippet>664</a>
+<a href=#665 id=665 data-nosnippet>665</a>            FramebufferInfo {
+<a href=#666 id=666 data-nosnippet>666</a>                fboid: fboid.try_into().unwrap(),
+<a href=#667 id=667 data-nosnippet>667</a>                format: skia_safe::gpu::gl::Format::RGBA8.into(),
+<a href=#668 id=668 data-nosnippet>668</a>                ..Default::default()
+<a href=#669 id=669 data-nosnippet>669</a>            }
+<a href=#670 id=670 data-nosnippet>670</a>        };
 <a href=#671 id=671 data-nosnippet>671</a>
-<a href=#672 id=672 data-nosnippet>672</a>        <span class="kw">let </span>fb_info = {
-<a href=#673 id=673 data-nosnippet>673</a>            <span class="kw">let </span><span class="kw-2">mut </span>fboid: GLint = <span class="number">0</span>;
-<a href=#674 id=674 data-nosnippet>674</a>            <span class="kw">unsafe </span>{ gl::GetIntegerv(gl::FRAMEBUFFER_BINDING, <span class="kw-2">&amp;mut </span>fboid) };
-<a href=#675 id=675 data-nosnippet>675</a>
-<a href=#676 id=676 data-nosnippet>676</a>            FramebufferInfo {
-<a href=#677 id=677 data-nosnippet>677</a>                fboid: fboid.try_into().unwrap(),
-<a href=#678 id=678 data-nosnippet>678</a>                format: skia_safe::gpu::gl::Format::RGBA8.into(),
-<a href=#679 id=679 data-nosnippet>679</a>                ..Default::default()
-<a href=#680 id=680 data-nosnippet>680</a>            }
-<a href=#681 id=681 data-nosnippet>681</a>        };
+<a href=#672 id=672 data-nosnippet>672</a>        <span class="kw">let </span>width = new_size.physical.width.max(<span class="number">1</span>) <span class="kw">as </span>i32;
+<a href=#673 id=673 data-nosnippet>673</a>        <span class="kw">let </span>height = new_size.physical.height.max(<span class="number">1</span>) <span class="kw">as </span>i32;
+<a href=#674 id=674 data-nosnippet>674</a>
+<a href=#675 id=675 data-nosnippet>675</a>        <span class="self">self</span>.surface = create_surface((width, height), fb_info, <span class="kw-2">&amp;mut </span><span class="self">self</span>.gr_context);
+<a href=#676 id=676 data-nosnippet>676</a>
+<a href=#677 id=677 data-nosnippet>677</a>        <span class="self">self</span>.dirty_surface = <span class="self">self</span>.surface.new_surface_with_dimensions((width, height)).unwrap();
+<a href=#678 id=678 data-nosnippet>678</a>
+<a href=#679 id=679 data-nosnippet>679</a>        <span class="kw">unsafe </span>{ context.make_not_current() }.expect(<span class="string">"Failed to make GL context not current"</span>);
+<a href=#680 id=680 data-nosnippet>680</a>
+<a href=#681 id=681 data-nosnippet>681</a>        <span class="self">self</span>.window_scale_factor = new_size.scale_factor;
 <a href=#682 id=682 data-nosnippet>682</a>
-<a href=#683 id=683 data-nosnippet>683</a>        <span class="kw">let </span>width = new_size.physical.width.max(<span class="number">1</span>) <span class="kw">as </span>i32;
-<a href=#684 id=684 data-nosnippet>684</a>        <span class="kw">let </span>height = new_size.physical.height.max(<span class="number">1</span>) <span class="kw">as </span>i32;
+<a href=#683 id=683 data-nosnippet>683</a>        <span class="self">self</span>.cx
+<a href=#684 id=684 data-nosnippet>684</a>            .set_scale_factor(<span class="self">self</span>.window_scale_factor * <span class="self">self</span>.window_description.user_scale_factor);
 <a href=#685 id=685 data-nosnippet>685</a>
-<a href=#686 id=686 data-nosnippet>686</a>        <span class="self">self</span>.surface = create_surface((width, height), fb_info, <span class="kw-2">&amp;mut </span><span class="self">self</span>.gr_context);
-<a href=#687 id=687 data-nosnippet>687</a>
-<a href=#688 id=688 data-nosnippet>688</a>        <span class="self">self</span>.dirty_surface = <span class="self">self</span>.surface.new_surface_with_dimensions((width, height)).unwrap();
-<a href=#689 id=689 data-nosnippet>689</a>
-<a href=#690 id=690 data-nosnippet>690</a>        <span class="kw">unsafe </span>{ context.make_not_current() }.expect(<span class="string">"Failed to make GL context not current"</span>);
+<a href=#686 id=686 data-nosnippet>686</a>        <span class="self">self</span>.cx.set_window_size(
+<a href=#687 id=687 data-nosnippet>687</a>            Entity::root(),
+<a href=#688 id=688 data-nosnippet>688</a>            new_size.physical.width <span class="kw">as </span>f32,
+<a href=#689 id=689 data-nosnippet>689</a>            new_size.physical.height <span class="kw">as </span>f32,
+<a href=#690 id=690 data-nosnippet>690</a>        );
 <a href=#691 id=691 data-nosnippet>691</a>
-<a href=#692 id=692 data-nosnippet>692</a>        <span class="self">self</span>.window_scale_factor = new_size.scale_factor;
-<a href=#693 id=693 data-nosnippet>693</a>
-<a href=#694 id=694 data-nosnippet>694</a>        <span class="self">self</span>.cx
-<a href=#695 id=695 data-nosnippet>695</a>            .set_scale_factor(<span class="self">self</span>.window_scale_factor * <span class="self">self</span>.window_description.user_scale_factor);
-<a href=#696 id=696 data-nosnippet>696</a>
-<a href=#697 id=697 data-nosnippet>697</a>        <span class="self">self</span>.cx.set_window_size(
-<a href=#698 id=698 data-nosnippet>698</a>            Entity::root(),
-<a href=#699 id=699 data-nosnippet>699</a>            new_size.physical.width <span class="kw">as </span>f32,
-<a href=#700 id=700 data-nosnippet>700</a>            new_size.physical.height <span class="kw">as </span>f32,
-<a href=#701 id=701 data-nosnippet>701</a>        );
-<a href=#702 id=702 data-nosnippet>702</a>
-<a href=#703 id=703 data-nosnippet>703</a>        <span class="self">self</span>.cx.needs_refresh(Entity::root());
-<a href=#704 id=704 data-nosnippet>704</a>    }
-<a href=#705 id=705 data-nosnippet>705</a>
-<a href=#706 id=706 data-nosnippet>706</a>    <span class="kw">pub fn </span>handle_idle(<span class="kw-2">&amp;mut </span><span class="self">self</span>, on_idle: <span class="kw-2">&amp;</span><span class="prelude-ty">Option</span>&lt;Box&lt;<span class="kw">dyn </span>Fn(<span class="kw-2">&amp;mut </span>Context) + Send&gt;&gt;) {
-<a href=#707 id=707 data-nosnippet>707</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(idle_callback) = on_idle {
-<a href=#708 id=708 data-nosnippet>708</a>            <span class="self">self</span>.cx.set_current(Entity::root());
-<a href=#709 id=709 data-nosnippet>709</a>            (idle_callback)(<span class="self">self</span>.cx.context());
-<a href=#710 id=710 data-nosnippet>710</a>        }
+<a href=#692 id=692 data-nosnippet>692</a>        <span class="self">self</span>.cx.needs_refresh(Entity::root());
+<a href=#693 id=693 data-nosnippet>693</a>    }
+<a href=#694 id=694 data-nosnippet>694</a>
+<a href=#695 id=695 data-nosnippet>695</a>    <span class="kw">pub fn </span>handle_idle(<span class="kw-2">&amp;mut </span><span class="self">self</span>, on_idle: <span class="kw-2">&amp;</span><span class="prelude-ty">Option</span>&lt;Box&lt;<span class="kw">dyn </span>Fn(<span class="kw-2">&amp;mut </span>Context) + Send&gt;&gt;) {
+<a href=#696 id=696 data-nosnippet>696</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(idle_callback) = on_idle {
+<a href=#697 id=697 data-nosnippet>697</a>            <span class="self">self</span>.cx.set_current(Entity::root());
+<a href=#698 id=698 data-nosnippet>698</a>            (idle_callback)(<span class="self">self</span>.cx.context());
+<a href=#699 id=699 data-nosnippet>699</a>        }
+<a href=#700 id=700 data-nosnippet>700</a>    }
+<a href=#701 id=701 data-nosnippet>701</a>
+<a href=#702 id=702 data-nosnippet>702</a>    <span class="doccomment">/// How long until the next vizia timer or scheduled event needs to fire.
+<a href=#703 id=703 data-nosnippet>703</a>    </span><span class="kw">fn </span>next_timer_wake(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;Duration&gt; {
+<a href=#704 id=704 data-nosnippet>704</a>        <span class="kw">let </span>next = <span class="self">self</span>.cx.get_next_timer_time()<span class="question-mark">?</span>;
+<a href=#705 id=705 data-nosnippet>705</a>        <span class="prelude-val">Some</span>(next.saturating_duration_since(Instant::now()))
+<a href=#706 id=706 data-nosnippet>706</a>    }
+<a href=#707 id=707 data-nosnippet>707</a>
+<a href=#708 id=708 data-nosnippet>708</a>    <span class="doccomment">/// Wake the event loop so [`WindowHandler::draw`] is called.
+<a href=#709 id=709 data-nosnippet>709</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>request_redraw(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+<a href=#710 id=710 data-nosnippet>710</a>        <span class="self">self</span>.window_context.request_redraw();
 <a href=#711 id=711 data-nosnippet>711</a>    }
 <a href=#712 id=712 data-nosnippet>712</a>
-<a href=#713 id=713 data-nosnippet>713</a>    <span class="doccomment">/// How long until the next vizia timer or scheduled event needs to fire.
-<a href=#714 id=714 data-nosnippet>714</a>    </span><span class="kw">fn </span>next_timer_wake(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;Duration&gt; {
-<a href=#715 id=715 data-nosnippet>715</a>        <span class="kw">let </span>next = <span class="self">self</span>.cx.get_next_timer_time()<span class="question-mark">?</span>;
-<a href=#716 id=716 data-nosnippet>716</a>        <span class="prelude-val">Some</span>(next.saturating_duration_since(Instant::now()))
+<a href=#713 id=713 data-nosnippet>713</a>    <span class="doccomment">/// Force the next [`WindowHandler::draw`] to re-render the window even when
+<a href=#714 id=714 data-nosnippet>714</a>    /// no vizia-level redraw was requested. This doesn't request a redraw.
+<a href=#715 id=715 data-nosnippet>715</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>mark_damaged(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+<a href=#716 id=716 data-nosnippet>716</a>        <span class="self">self</span>.should_redraw = <span class="bool-val">true</span>;
 <a href=#717 id=717 data-nosnippet>717</a>    }
 <a href=#718 id=718 data-nosnippet>718</a>
-<a href=#719 id=719 data-nosnippet>719</a>    <span class="doccomment">/// Wake the event loop so [`WindowHandler::draw`] is called.
-<a href=#720 id=720 data-nosnippet>720</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>request_redraw(<span class="kw-2">&amp;</span><span class="self">self</span>) {
-<a href=#721 id=721 data-nosnippet>721</a>        <span class="self">self</span>.window_context.request_redraw();
-<a href=#722 id=722 data-nosnippet>722</a>    }
-<a href=#723 id=723 data-nosnippet>723</a>
-<a href=#724 id=724 data-nosnippet>724</a>    <span class="doccomment">/// Force the next [`WindowHandler::draw`] to re-render the window even when
-<a href=#725 id=725 data-nosnippet>725</a>    /// no vizia-level redraw was requested. This doesn't request a redraw.
-<a href=#726 id=726 data-nosnippet>726</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>mark_damaged(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
-<a href=#727 id=727 data-nosnippet>727</a>        <span class="self">self</span>.should_redraw = <span class="bool-val">true</span>;
-<a href=#728 id=728 data-nosnippet>728</a>    }
-<a href=#729 id=729 data-nosnippet>729</a>
-<a href=#730 id=730 data-nosnippet>730</a>    <span class="doccomment">/// Schedule the next frame according to the configured [`FramePolicy`].
-<a href=#731 id=731 data-nosnippet>731</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>schedule_next_frame(<span class="kw-2">&amp;</span><span class="self">self</span>, needs_redraw: bool) {
-<a href=#732 id=732 data-nosnippet>732</a>        <span class="kw">if </span><span class="self">self</span>.frame_policy == FramePolicy::Continuous || needs_redraw {
-<a href=#733 id=733 data-nosnippet>733</a>            <span class="self">self</span>.window_context.request_redraw();
-<a href=#734 id=734 data-nosnippet>734</a>        } <span class="kw">else if let </span><span class="prelude-val">Some</span>(duration) = <span class="self">self</span>.next_timer_wake() {
-<a href=#735 id=735 data-nosnippet>735</a>            <span class="self">self</span>.window_context.request_redraw_after(duration);
-<a href=#736 id=736 data-nosnippet>736</a>        }
-<a href=#737 id=737 data-nosnippet>737</a>    }
-<a href=#738 id=738 data-nosnippet>738</a>
-<a href=#739 id=739 data-nosnippet>739</a>    <span class="doccomment">/// Element name of the view that currently has keyboard focus.
-<a href=#740 id=740 data-nosnippet>740</a>    </span><span class="kw">pub fn </span>focused_element(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span>str&gt; {
-<a href=#741 id=741 data-nosnippet>741</a>        <span class="self">self</span>.cx.focused_element()
-<a href=#742 id=742 data-nosnippet>742</a>    }
-<a href=#743 id=743 data-nosnippet>743</a>
-<a href=#744 id=744 data-nosnippet>744</a>    <span class="doccomment">/// Returns the [`EventStatus`](`baseview::EventStatus`) for this `event`
-<a href=#745 id=745 data-nosnippet>745</a>    </span><span class="kw">fn </span>event_status(<span class="kw-2">&amp;</span><span class="self">self</span>, event: <span class="kw-2">&amp;</span>baseview::Event) -&gt; baseview::EventStatus {
-<a href=#746 id=746 data-nosnippet>746</a>        <span class="kw">match </span>event {
-<a href=#747 id=747 data-nosnippet>747</a>            <span class="comment">// macOS and Windows only perform the drop if
-<a href=#748 id=748 data-nosnippet>748</a>            // the drag-enter/move callbacks report an acceptable operation.
-<a href=#749 id=749 data-nosnippet>749</a>            // The events can still be ignored inside `handle_event`.
-<a href=#750 id=750 data-nosnippet>750</a>            // (X11 ignores the return status.)
-<a href=#751 id=751 data-nosnippet>751</a>            </span>baseview::Event::Mouse(
-<a href=#752 id=752 data-nosnippet>752</a>                baseview::MouseEvent::DragEntered { .. }
-<a href=#753 id=753 data-nosnippet>753</a>                | baseview::MouseEvent::DragMoved { .. }
-<a href=#754 id=754 data-nosnippet>754</a>                | baseview::MouseEvent::DragDropped { .. },
-<a href=#755 id=755 data-nosnippet>755</a>            ) =&gt; baseview::EventStatus::AcceptDrop(baseview::DropEffect::Copy),
-<a href=#756 id=756 data-nosnippet>756</a>
-<a href=#757 id=757 data-nosnippet>757</a>            <span class="comment">// If a text input currently holds focus, a native keyboard event is
-<a href=#758 id=758 data-nosnippet>758</a>            // intended for the plugin. Report it as `Captured` so the backend
-<a href=#759 id=759 data-nosnippet>759</a>            // does not forward the platform event further — otherwise the host
-<a href=#760 id=760 data-nosnippet>760</a>            // (e.g. a DAW) also processes the same keystroke, producing double
-<a href=#761 id=761 data-nosnippet>761</a>            // handling and a system beep on macOS.
-<a href=#762 id=762 data-nosnippet>762</a>            </span>baseview::Event::Keyboard(<span class="kw">_</span>) <span class="kw">if </span><span class="self">self</span>.focused_element() == <span class="prelude-val">Some</span>(<span class="string">"textbox"</span>) =&gt; {
-<a href=#763 id=763 data-nosnippet>763</a>                baseview::EventStatus::Captured
-<a href=#764 id=764 data-nosnippet>764</a>            }
-<a href=#765 id=765 data-nosnippet>765</a>
-<a href=#766 id=766 data-nosnippet>766</a>            <span class="kw">_ </span>=&gt; baseview::EventStatus::Ignored,
-<a href=#767 id=767 data-nosnippet>767</a>        }
-<a href=#768 id=768 data-nosnippet>768</a>    }
-<a href=#769 id=769 data-nosnippet>769</a>}
-<a href=#770 id=770 data-nosnippet>770</a>
-<a href=#771 id=771 data-nosnippet>771</a><span class="doccomment">/// Returns true if the provided event should cause an [`Application`] to
-<a href=#772 id=772 data-nosnippet>772</a>/// exit.
-<a href=#773 id=773 data-nosnippet>773</a>///
-<a href=#774 id=774 data-nosnippet>774</a>/// `WindowEvent::WillClose` is honoured in both standalone and parented
-<a href=#775 id=775 data-nosnippet>775</a>/// modes — it's a legitimate close signal from baseview / the host.
-<a href=#776 id=776 data-nosnippet>776</a>///
-<a href=#777 id=777 data-nosnippet>777</a>/// On macOS, Cmd+Q is recognized as a quit shortcut **only when the
-<a href=#778 id=778 data-nosnippet>778</a>/// application is standalone** (`is_parented == false`). When
-<a href=#779 id=779 data-nosnippet>779</a>/// vizia_baseview is embedded as a child window inside a host (the
-<a href=#780 id=780 data-nosnippet>780</a>/// usual audio-plug-in setup), the host owns the application
-<a href=#781 id=781 data-nosnippet>781</a>/// lifecycle: pressing Cmd+Q should quit the host, not close the
-<a href=#782 id=782 data-nosnippet>782</a>/// plug-in's child window. Most hosts on macOS bind Cmd+Q to their
-<a href=#783 id=783 data-nosnippet>783</a>/// own menu's "Quit" item, so AppKit's `performKeyEquivalent:`
-<a href=#784 id=784 data-nosnippet>784</a>/// dispatch claims the key before the plug-in's NSView sees it.
-<a href=#785 id=785 data-nosnippet>785</a>/// Hosts with looser key dispatch (Bitwig observed 2026-04-28) do
-<a href=#786 id=786 data-nosnippet>786</a>/// forward it through, in which case the previous unconditional
-<a href=#787 id=787 data-nosnippet>787</a>/// match would tear down the plug-in's GL surface and leave the
-<a href=#788 id=788 data-nosnippet>788</a>/// host with an empty plug-in shell.
-<a href=#789 id=789 data-nosnippet>789</a></span><span class="kw">pub fn </span>requests_exit(
-<a href=#790 id=790 data-nosnippet>790</a>    event: <span class="kw-2">&amp;</span>baseview::Event,
-<a href=#791 id=791 data-nosnippet>791</a>    <span class="attr">#[cfg_attr(not(target_os = <span class="string">"macos"</span>), allow(unused_variables))] </span>is_parented: bool,
-<a href=#792 id=792 data-nosnippet>792</a>) -&gt; bool {
-<a href=#793 id=793 data-nosnippet>793</a>    <span class="kw">match </span>event {
-<a href=#794 id=794 data-nosnippet>794</a>        baseview::Event::Window(baseview::WindowEvent::WillClose) =&gt; <span class="bool-val">true</span>,
-<a href=#795 id=795 data-nosnippet>795</a>        <span class="attr">#[cfg(target_os = <span class="string">"macos"</span>)]
-<a href=#796 id=796 data-nosnippet>796</a>        </span>baseview::Event::Keyboard(event) <span class="kw">if </span>!is_parented =&gt; {
-<a href=#797 id=797 data-nosnippet>797</a>            <span class="kw">if </span>event.code == vizia_input::Code::KeyQ
-<a href=#798 id=798 data-nosnippet>798</a>                &amp;&amp; event.modifiers == vizia_input::KeyboardModifiers::META
-<a href=#799 id=799 data-nosnippet>799</a>                &amp;&amp; event.state == vizia_input::KeyState::Down
-<a href=#800 id=800 data-nosnippet>800</a>            {
-<a href=#801 id=801 data-nosnippet>801</a>                <span class="kw">return </span><span class="bool-val">true</span>;
-<a href=#802 id=802 data-nosnippet>802</a>            }
-<a href=#803 id=803 data-nosnippet>803</a>
-<a href=#804 id=804 data-nosnippet>804</a>            <span class="bool-val">false
-<a href=#805 id=805 data-nosnippet>805</a>        </span>}
-<a href=#806 id=806 data-nosnippet>806</a>        <span class="kw">_ </span>=&gt; <span class="bool-val">false</span>,
-<a href=#807 id=807 data-nosnippet>807</a>    }
-<a href=#808 id=808 data-nosnippet>808</a>}
-<a href=#809 id=809 data-nosnippet>809</a>
-<a href=#810 id=810 data-nosnippet>810</a><span class="kw">fn </span>handle_window_event(cx: <span class="kw-2">&amp;mut </span>BackendContext, event: baseview::WindowEvent) {
-<a href=#811 id=811 data-nosnippet>811</a>    <span class="kw">match </span>event {
-<a href=#812 id=812 data-nosnippet>812</a>        <span class="comment">// Sent to the window the same way as the winit backend, so views hear about it whichever
-<a href=#813 id=813 data-nosnippet>813</a>        // view is current.
-<a href=#814 id=814 data-nosnippet>814</a>        </span>baseview::WindowEvent::Focused =&gt; {
-<a href=#815 id=815 data-nosnippet>815</a>            cx.needs_refresh(Entity::root());
-<a href=#816 id=816 data-nosnippet>816</a>            cx.emit_window_event(Entity::root(), WindowEvent::WindowFocused(<span class="bool-val">true</span>));
-<a href=#817 id=817 data-nosnippet>817</a>        }
-<a href=#818 id=818 data-nosnippet>818</a>        baseview::WindowEvent::Unfocused =&gt; {
-<a href=#819 id=819 data-nosnippet>819</a>            cx.emit_window_event(Entity::root(), WindowEvent::WindowFocused(<span class="bool-val">false</span>));
-<a href=#820 id=820 data-nosnippet>820</a>        }
-<a href=#821 id=821 data-nosnippet>821</a>        baseview::WindowEvent::WillClose =&gt; {
-<a href=#822 id=822 data-nosnippet>822</a>            cx.send_event(Event::new(WindowEvent::WindowClose));
+<a href=#719 id=719 data-nosnippet>719</a>    <span class="doccomment">/// Schedule the next frame according to the configured [`FramePolicy`].
+<a href=#720 id=720 data-nosnippet>720</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>schedule_next_frame(<span class="kw-2">&amp;</span><span class="self">self</span>, needs_redraw: bool) {
+<a href=#721 id=721 data-nosnippet>721</a>        <span class="kw">if </span><span class="self">self</span>.frame_policy == FramePolicy::Continuous || needs_redraw {
+<a href=#722 id=722 data-nosnippet>722</a>            <span class="self">self</span>.window_context.request_redraw();
+<a href=#723 id=723 data-nosnippet>723</a>        } <span class="kw">else if let </span><span class="prelude-val">Some</span>(duration) = <span class="self">self</span>.next_timer_wake() {
+<a href=#724 id=724 data-nosnippet>724</a>            <span class="self">self</span>.window_context.request_redraw_after(duration);
+<a href=#725 id=725 data-nosnippet>725</a>        }
+<a href=#726 id=726 data-nosnippet>726</a>    }
+<a href=#727 id=727 data-nosnippet>727</a>
+<a href=#728 id=728 data-nosnippet>728</a>    <span class="doccomment">/// Element name of the view that currently has keyboard focus.
+<a href=#729 id=729 data-nosnippet>729</a>    </span><span class="kw">pub fn </span>focused_element(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span>str&gt; {
+<a href=#730 id=730 data-nosnippet>730</a>        <span class="self">self</span>.cx.focused_element()
+<a href=#731 id=731 data-nosnippet>731</a>    }
+<a href=#732 id=732 data-nosnippet>732</a>
+<a href=#733 id=733 data-nosnippet>733</a>    <span class="doccomment">/// Returns the [`EventStatus`](`baseview::EventStatus`) for this `event`
+<a href=#734 id=734 data-nosnippet>734</a>    </span><span class="kw">fn </span>event_status(<span class="kw-2">&amp;</span><span class="self">self</span>, event: <span class="kw-2">&amp;</span>baseview::Event) -&gt; baseview::EventStatus {
+<a href=#735 id=735 data-nosnippet>735</a>        <span class="kw">match </span>event {
+<a href=#736 id=736 data-nosnippet>736</a>            <span class="comment">// macOS and Windows only perform the drop if
+<a href=#737 id=737 data-nosnippet>737</a>            // the drag-enter/move callbacks report an acceptable operation.
+<a href=#738 id=738 data-nosnippet>738</a>            // The events can still be ignored inside `handle_event`.
+<a href=#739 id=739 data-nosnippet>739</a>            // (X11 ignores the return status.)
+<a href=#740 id=740 data-nosnippet>740</a>            </span>baseview::Event::Mouse(
+<a href=#741 id=741 data-nosnippet>741</a>                baseview::MouseEvent::DragEntered { .. }
+<a href=#742 id=742 data-nosnippet>742</a>                | baseview::MouseEvent::DragMoved { .. }
+<a href=#743 id=743 data-nosnippet>743</a>                | baseview::MouseEvent::DragDropped { .. },
+<a href=#744 id=744 data-nosnippet>744</a>            ) =&gt; baseview::EventStatus::AcceptDrop(baseview::DropEffect::Copy),
+<a href=#745 id=745 data-nosnippet>745</a>
+<a href=#746 id=746 data-nosnippet>746</a>            <span class="comment">// If a text input currently holds focus, a native keyboard event is
+<a href=#747 id=747 data-nosnippet>747</a>            // intended for the plugin. Report it as `Captured` so the backend
+<a href=#748 id=748 data-nosnippet>748</a>            // does not forward the platform event further — otherwise the host
+<a href=#749 id=749 data-nosnippet>749</a>            // (e.g. a DAW) also processes the same keystroke, producing double
+<a href=#750 id=750 data-nosnippet>750</a>            // handling and a system beep on macOS.
+<a href=#751 id=751 data-nosnippet>751</a>            </span>baseview::Event::Keyboard(<span class="kw">_</span>) <span class="kw">if </span><span class="self">self</span>.focused_element() == <span class="prelude-val">Some</span>(<span class="string">"textbox"</span>) =&gt; {
+<a href=#752 id=752 data-nosnippet>752</a>                baseview::EventStatus::Captured
+<a href=#753 id=753 data-nosnippet>753</a>            }
+<a href=#754 id=754 data-nosnippet>754</a>
+<a href=#755 id=755 data-nosnippet>755</a>            <span class="kw">_ </span>=&gt; baseview::EventStatus::Ignored,
+<a href=#756 id=756 data-nosnippet>756</a>        }
+<a href=#757 id=757 data-nosnippet>757</a>    }
+<a href=#758 id=758 data-nosnippet>758</a>}
+<a href=#759 id=759 data-nosnippet>759</a>
+<a href=#760 id=760 data-nosnippet>760</a><span class="doccomment">/// Returns true if the provided event should cause an [`Application`] to
+<a href=#761 id=761 data-nosnippet>761</a>/// exit.
+<a href=#762 id=762 data-nosnippet>762</a>///
+<a href=#763 id=763 data-nosnippet>763</a>/// `WindowEvent::WillClose` is honoured in both standalone and parented
+<a href=#764 id=764 data-nosnippet>764</a>/// modes — it's a legitimate close signal from baseview / the host.
+<a href=#765 id=765 data-nosnippet>765</a>///
+<a href=#766 id=766 data-nosnippet>766</a>/// On macOS, Cmd+Q is recognized as a quit shortcut **only when the
+<a href=#767 id=767 data-nosnippet>767</a>/// application is standalone** (`is_parented == false`). When
+<a href=#768 id=768 data-nosnippet>768</a>/// vizia_baseview is embedded as a child window inside a host (the
+<a href=#769 id=769 data-nosnippet>769</a>/// usual audio-plug-in setup), the host owns the application
+<a href=#770 id=770 data-nosnippet>770</a>/// lifecycle: pressing Cmd+Q should quit the host, not close the
+<a href=#771 id=771 data-nosnippet>771</a>/// plug-in's child window. Most hosts on macOS bind Cmd+Q to their
+<a href=#772 id=772 data-nosnippet>772</a>/// own menu's "Quit" item, so AppKit's `performKeyEquivalent:`
+<a href=#773 id=773 data-nosnippet>773</a>/// dispatch claims the key before the plug-in's NSView sees it.
+<a href=#774 id=774 data-nosnippet>774</a>/// Hosts with looser key dispatch (Bitwig observed 2026-04-28) do
+<a href=#775 id=775 data-nosnippet>775</a>/// forward it through, in which case the previous unconditional
+<a href=#776 id=776 data-nosnippet>776</a>/// match would tear down the plug-in's GL surface and leave the
+<a href=#777 id=777 data-nosnippet>777</a>/// host with an empty plug-in shell.
+<a href=#778 id=778 data-nosnippet>778</a></span><span class="kw">pub fn </span>requests_exit(
+<a href=#779 id=779 data-nosnippet>779</a>    event: <span class="kw-2">&amp;</span>baseview::Event,
+<a href=#780 id=780 data-nosnippet>780</a>    <span class="attr">#[cfg_attr(not(target_os = <span class="string">"macos"</span>), allow(unused_variables))] </span>is_parented: bool,
+<a href=#781 id=781 data-nosnippet>781</a>) -&gt; bool {
+<a href=#782 id=782 data-nosnippet>782</a>    <span class="kw">match </span>event {
+<a href=#783 id=783 data-nosnippet>783</a>        baseview::Event::Window(baseview::WindowEvent::WillClose) =&gt; <span class="bool-val">true</span>,
+<a href=#784 id=784 data-nosnippet>784</a>        <span class="attr">#[cfg(target_os = <span class="string">"macos"</span>)]
+<a href=#785 id=785 data-nosnippet>785</a>        </span>baseview::Event::Keyboard(event) <span class="kw">if </span>!is_parented =&gt; {
+<a href=#786 id=786 data-nosnippet>786</a>            <span class="kw">if </span>event.code == vizia_input::Code::KeyQ
+<a href=#787 id=787 data-nosnippet>787</a>                &amp;&amp; event.modifiers == vizia_input::KeyboardModifiers::META
+<a href=#788 id=788 data-nosnippet>788</a>                &amp;&amp; event.state == vizia_input::KeyState::Down
+<a href=#789 id=789 data-nosnippet>789</a>            {
+<a href=#790 id=790 data-nosnippet>790</a>                <span class="kw">return </span><span class="bool-val">true</span>;
+<a href=#791 id=791 data-nosnippet>791</a>            }
+<a href=#792 id=792 data-nosnippet>792</a>
+<a href=#793 id=793 data-nosnippet>793</a>            <span class="bool-val">false
+<a href=#794 id=794 data-nosnippet>794</a>        </span>}
+<a href=#795 id=795 data-nosnippet>795</a>        <span class="kw">_ </span>=&gt; <span class="bool-val">false</span>,
+<a href=#796 id=796 data-nosnippet>796</a>    }
+<a href=#797 id=797 data-nosnippet>797</a>}
+<a href=#798 id=798 data-nosnippet>798</a>
+<a href=#799 id=799 data-nosnippet>799</a><span class="kw">fn </span>handle_window_event(cx: <span class="kw-2">&amp;mut </span>BackendContext, event: baseview::WindowEvent) {
+<a href=#800 id=800 data-nosnippet>800</a>    <span class="kw">match </span>event {
+<a href=#801 id=801 data-nosnippet>801</a>        <span class="comment">// Sent to the window the same way as the winit backend, so views hear about it whichever
+<a href=#802 id=802 data-nosnippet>802</a>        // view is current.
+<a href=#803 id=803 data-nosnippet>803</a>        </span>baseview::WindowEvent::Focused =&gt; {
+<a href=#804 id=804 data-nosnippet>804</a>            cx.needs_refresh(Entity::root());
+<a href=#805 id=805 data-nosnippet>805</a>            cx.emit_window_event(Entity::root(), WindowEvent::WindowFocused(<span class="bool-val">true</span>));
+<a href=#806 id=806 data-nosnippet>806</a>        }
+<a href=#807 id=807 data-nosnippet>807</a>        baseview::WindowEvent::Unfocused =&gt; {
+<a href=#808 id=808 data-nosnippet>808</a>            cx.emit_window_event(Entity::root(), WindowEvent::WindowFocused(<span class="bool-val">false</span>));
+<a href=#809 id=809 data-nosnippet>809</a>        }
+<a href=#810 id=810 data-nosnippet>810</a>        baseview::WindowEvent::WillClose =&gt; {
+<a href=#811 id=811 data-nosnippet>811</a>            cx.send_event(Event::new(WindowEvent::WindowClose));
+<a href=#812 id=812 data-nosnippet>812</a>        }
+<a href=#813 id=813 data-nosnippet>813</a>        <span class="kw">_ </span>=&gt; {}
+<a href=#814 id=814 data-nosnippet>814</a>    }
+<a href=#815 id=815 data-nosnippet>815</a>}
+<a href=#816 id=816 data-nosnippet>816</a>
+<a href=#817 id=817 data-nosnippet>817</a><span class="doccomment">/// Sends a file drag from the OS to the window. baseview gives the paths and the position on
+<a href=#818 id=818 data-nosnippet>818</a>/// enter, move and drop, but not on leave, so core fills those in from what came before.
+<a href=#819 id=819 data-nosnippet>819</a></span><span class="kw">fn </span>handle_file_drag(cx: <span class="kw-2">&amp;mut </span>BackendContext, event: baseview::MouseEvent) {
+<a href=#820 id=820 data-nosnippet>820</a>    <span class="kw">let </span>(phase, position, data) = <span class="kw">match </span>event {
+<a href=#821 id=821 data-nosnippet>821</a>        baseview::MouseEvent::DragEntered { position, data, .. } =&gt; {
+<a href=#822 id=822 data-nosnippet>822</a>            (FileDragPhase::Enter, position, data)
 <a href=#823 id=823 data-nosnippet>823</a>        }
-<a href=#824 id=824 data-nosnippet>824</a>        <span class="kw">_ </span>=&gt; {}
-<a href=#825 id=825 data-nosnippet>825</a>    }
-<a href=#826 id=826 data-nosnippet>826</a>}
-<a href=#827 id=827 data-nosnippet>827</a>
-<a href=#828 id=828 data-nosnippet>828</a><span class="kw">fn </span>translate_mouse_button(button: baseview::MouseButton) -&gt; MouseButton {
-<a href=#829 id=829 data-nosnippet>829</a>    <span class="kw">match </span>button {
-<a href=#830 id=830 data-nosnippet>830</a>        baseview::MouseButton::Left =&gt; MouseButton::Left,
-<a href=#831 id=831 data-nosnippet>831</a>        baseview::MouseButton::Right =&gt; MouseButton::Right,
-<a href=#832 id=832 data-nosnippet>832</a>        baseview::MouseButton::Middle =&gt; MouseButton::Middle,
-<a href=#833 id=833 data-nosnippet>833</a>        baseview::MouseButton::Other(id) =&gt; MouseButton::Other(id <span class="kw">as </span>u16),
-<a href=#834 id=834 data-nosnippet>834</a>        baseview::MouseButton::Back =&gt; MouseButton::Other(<span class="number">4</span>),
-<a href=#835 id=835 data-nosnippet>835</a>        baseview::MouseButton::Forward =&gt; MouseButton::Other(<span class="number">5</span>),
-<a href=#836 id=836 data-nosnippet>836</a>        <span class="kw">_ </span>=&gt; MouseButton::Other(<span class="number">0</span>),
-<a href=#837 id=837 data-nosnippet>837</a>    }
-<a href=#838 id=838 data-nosnippet>838</a>}
-<a href=#839 id=839 data-nosnippet>839</a>
-<a href=#840 id=840 data-nosnippet>840</a><span class="kw">fn </span>translate_mouse_cursor(icon: CursorIcon) -&gt; baseview::MouseCursor {
-<a href=#841 id=841 data-nosnippet>841</a>    <span class="kw">match </span>icon {
-<a href=#842 id=842 data-nosnippet>842</a>        CursorIcon::Default | CursorIcon::Arrow =&gt; baseview::MouseCursor::Default,
-<a href=#843 id=843 data-nosnippet>843</a>        CursorIcon::None =&gt; baseview::MouseCursor::Hidden,
-<a href=#844 id=844 data-nosnippet>844</a>        CursorIcon::Cell =&gt; baseview::MouseCursor::Cell,
-<a href=#845 id=845 data-nosnippet>845</a>        CursorIcon::Crosshair =&gt; baseview::MouseCursor::Crosshair,
-<a href=#846 id=846 data-nosnippet>846</a>        CursorIcon::Text =&gt; baseview::MouseCursor::Text,
-<a href=#847 id=847 data-nosnippet>847</a>        CursorIcon::VerticalText =&gt; baseview::MouseCursor::VerticalText,
-<a href=#848 id=848 data-nosnippet>848</a>        CursorIcon::ContextMenu =&gt; baseview::MouseCursor::Default,
-<a href=#849 id=849 data-nosnippet>849</a>        CursorIcon::Help =&gt; baseview::MouseCursor::Help,
-<a href=#850 id=850 data-nosnippet>850</a>        CursorIcon::Hand =&gt; baseview::MouseCursor::Hand,
-<a href=#851 id=851 data-nosnippet>851</a>        CursorIcon::Progress =&gt; baseview::MouseCursor::PtrWorking,
-<a href=#852 id=852 data-nosnippet>852</a>        CursorIcon::Wait =&gt; baseview::MouseCursor::Working,
-<a href=#853 id=853 data-nosnippet>853</a>        CursorIcon::Alias =&gt; baseview::MouseCursor::Alias,
-<a href=#854 id=854 data-nosnippet>854</a>        CursorIcon::Copy =&gt; baseview::MouseCursor::Copy,
-<a href=#855 id=855 data-nosnippet>855</a>        CursorIcon::Move =&gt; baseview::MouseCursor::Move,
-<a href=#856 id=856 data-nosnippet>856</a>        CursorIcon::NoDrop =&gt; baseview::MouseCursor::NotAllowed,
-<a href=#857 id=857 data-nosnippet>857</a>        CursorIcon::NotAllowed =&gt; baseview::MouseCursor::NotAllowed,
-<a href=#858 id=858 data-nosnippet>858</a>        CursorIcon::Grab =&gt; baseview::MouseCursor::Hand,
-<a href=#859 id=859 data-nosnippet>859</a>        CursorIcon::Grabbing =&gt; baseview::MouseCursor::HandGrabbing,
-<a href=#860 id=860 data-nosnippet>860</a>        CursorIcon::ZoomIn =&gt; baseview::MouseCursor::ZoomIn,
-<a href=#861 id=861 data-nosnippet>861</a>        CursorIcon::ZoomOut =&gt; baseview::MouseCursor::ZoomOut,
-<a href=#862 id=862 data-nosnippet>862</a>        CursorIcon::NResize =&gt; baseview::MouseCursor::NResize,
-<a href=#863 id=863 data-nosnippet>863</a>        CursorIcon::EResize =&gt; baseview::MouseCursor::EResize,
-<a href=#864 id=864 data-nosnippet>864</a>        CursorIcon::SResize =&gt; baseview::MouseCursor::SResize,
-<a href=#865 id=865 data-nosnippet>865</a>        CursorIcon::WResize =&gt; baseview::MouseCursor::WResize,
-<a href=#866 id=866 data-nosnippet>866</a>        CursorIcon::NeResize =&gt; baseview::MouseCursor::NeResize,
-<a href=#867 id=867 data-nosnippet>867</a>        CursorIcon::NwResize =&gt; baseview::MouseCursor::NwResize,
-<a href=#868 id=868 data-nosnippet>868</a>        CursorIcon::SeResize =&gt; baseview::MouseCursor::SeResize,
-<a href=#869 id=869 data-nosnippet>869</a>        CursorIcon::SwResize =&gt; baseview::MouseCursor::SwResize,
-<a href=#870 id=870 data-nosnippet>870</a>        CursorIcon::EwResize =&gt; baseview::MouseCursor::EwResize,
-<a href=#871 id=871 data-nosnippet>871</a>        CursorIcon::NsResize =&gt; baseview::MouseCursor::NsResize,
-<a href=#872 id=872 data-nosnippet>872</a>        CursorIcon::NeswResize =&gt; baseview::MouseCursor::NeswResize,
-<a href=#873 id=873 data-nosnippet>873</a>        CursorIcon::NwseResize =&gt; baseview::MouseCursor::NwseResize,
-<a href=#874 id=874 data-nosnippet>874</a>        CursorIcon::AllScroll =&gt; baseview::MouseCursor::AllScroll,
-<a href=#875 id=875 data-nosnippet>875</a>        CursorIcon::ColResize =&gt; baseview::MouseCursor::ColResize,
-<a href=#876 id=876 data-nosnippet>876</a>        CursorIcon::RowResize =&gt; baseview::MouseCursor::RowResize,
-<a href=#877 id=877 data-nosnippet>877</a>    }
-<a href=#878 id=878 data-nosnippet>878</a>}
-<a href=#879 id=879 data-nosnippet>879</a>
-<a href=#880 id=880 data-nosnippet>880</a><span class="attr">#[cfg(test)]
-<a href=#881 id=881 data-nosnippet>881</a></span><span class="kw">mod </span>tests {
-<a href=#882 id=882 data-nosnippet>882</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
-<a href=#883 id=883 data-nosnippet>883</a>    <span class="kw">use </span>std::{cell::RefCell, rc::Rc};
-<a href=#884 id=884 data-nosnippet>884</a>
-<a href=#885 id=885 data-nosnippet>885</a>    <span class="attr">#[test]
-<a href=#886 id=886 data-nosnippet>886</a>    </span><span class="kw">fn </span>window_focus_changes_reach_the_root_in_order() {
-<a href=#887 id=887 data-nosnippet>887</a>        <span class="kw">let </span><span class="kw-2">mut </span>cx = BackendContext::new(Context::default());
-<a href=#888 id=888 data-nosnippet>888</a>        <span class="kw">let </span>child = Element::new(cx.context()).entity();
-<a href=#889 id=889 data-nosnippet>889</a>        <span class="kw">let </span>received = Rc::new(RefCell::new(Vec::new()));
-<a href=#890 id=890 data-nosnippet>890</a>        <span class="kw">let </span>log = received.clone();
-<a href=#891 id=891 data-nosnippet>891</a>        cx.context().add_global_listener(<span class="kw">move </span>|<span class="kw">_</span>, event| {
-<a href=#892 id=892 data-nosnippet>892</a>            event.map(|window_event: <span class="kw-2">&amp;</span>WindowEvent, meta| {
-<a href=#893 id=893 data-nosnippet>893</a>                <span class="kw">if let </span>WindowEvent::WindowFocused(focused) = window_event {
-<a href=#894 id=894 data-nosnippet>894</a>                    log.borrow_mut().push((<span class="kw-2">*</span>focused, meta.origin, meta.target));
-<a href=#895 id=895 data-nosnippet>895</a>                }
-<a href=#896 id=896 data-nosnippet>896</a>            });
-<a href=#897 id=897 data-nosnippet>897</a>        });
-<a href=#898 id=898 data-nosnippet>898</a>
-<a href=#899 id=899 data-nosnippet>899</a>        <span class="comment">// The events go to the window, not whichever view happens to be current.
-<a href=#900 id=900 data-nosnippet>900</a>        </span>cx.set_current(child);
-<a href=#901 id=901 data-nosnippet>901</a>        <span class="kw">for </span>event <span class="kw">in </span>[
-<a href=#902 id=902 data-nosnippet>902</a>            baseview::WindowEvent::Focused,
-<a href=#903 id=903 data-nosnippet>903</a>            baseview::WindowEvent::Unfocused,
-<a href=#904 id=904 data-nosnippet>904</a>            baseview::WindowEvent::Focused,
-<a href=#905 id=905 data-nosnippet>905</a>        ] {
-<a href=#906 id=906 data-nosnippet>906</a>            handle_window_event(<span class="kw-2">&amp;mut </span>cx, event);
-<a href=#907 id=907 data-nosnippet>907</a>        }
-<a href=#908 id=908 data-nosnippet>908</a>        EventManager::new().flush_events(cx.context(), |<span class="kw">_</span>| {});
-<a href=#909 id=909 data-nosnippet>909</a>
-<a href=#910 id=910 data-nosnippet>910</a>        <span class="kw">let </span>root = Entity::root();
-<a href=#911 id=911 data-nosnippet>911</a>        <span class="macro">assert_eq!</span>(
-<a href=#912 id=912 data-nosnippet>912</a>            <span class="kw-2">*</span>received.borrow(),
-<a href=#913 id=913 data-nosnippet>913</a>            [(<span class="bool-val">true</span>, root, root), (<span class="bool-val">false</span>, root, root), (<span class="bool-val">true</span>, root, root)]
-<a href=#914 id=914 data-nosnippet>914</a>        );
-<a href=#915 id=915 data-nosnippet>915</a>    }
-<a href=#916 id=916 data-nosnippet>916</a>
-<a href=#917 id=917 data-nosnippet>917</a>    <span class="attr">#[test]
-<a href=#918 id=918 data-nosnippet>918</a>    </span><span class="kw">fn </span>size_limit_builders_set_the_window_description() {
-<a href=#919 id=919 data-nosnippet>919</a>        <span class="kw">let </span>app = Application::new(|<span class="kw">_</span>| {})
-<a href=#920 id=920 data-nosnippet>920</a>            .min_inner_size(<span class="prelude-val">Some</span>((<span class="number">300</span>, <span class="number">200</span>)))
-<a href=#921 id=921 data-nosnippet>921</a>            .max_inner_size(<span class="prelude-val">Some</span>((<span class="number">1200</span>, <span class="number">900</span>)));
-<a href=#922 id=922 data-nosnippet>922</a>
-<a href=#923 id=923 data-nosnippet>923</a>        <span class="macro">assert_eq!</span>(app.window_description.min_inner_size, <span class="prelude-val">Some</span>(WindowSize::new(<span class="number">300</span>, <span class="number">200</span>)));
-<a href=#924 id=924 data-nosnippet>924</a>        <span class="macro">assert_eq!</span>(app.window_description.max_inner_size, <span class="prelude-val">Some</span>(WindowSize::new(<span class="number">1200</span>, <span class="number">900</span>)));
-<a href=#925 id=925 data-nosnippet>925</a>
-<a href=#926 id=926 data-nosnippet>926</a>        <span class="kw">let </span>app = app.min_inner_size(<span class="prelude-val">None</span>::&lt;WindowSize&gt;).max_inner_size(<span class="prelude-val">None</span>::&lt;WindowSize&gt;);
-<a href=#927 id=927 data-nosnippet>927</a>
-<a href=#928 id=928 data-nosnippet>928</a>        <span class="macro">assert_eq!</span>(app.window_description.min_inner_size, <span class="prelude-val">None</span>);
-<a href=#929 id=929 data-nosnippet>929</a>        <span class="macro">assert_eq!</span>(app.window_description.max_inner_size, <span class="prelude-val">None</span>);
-<a href=#930 id=930 data-nosnippet>930</a>    }
-<a href=#931 id=931 data-nosnippet>931</a>}
+<a href=#824 id=824 data-nosnippet>824</a>        baseview::MouseEvent::DragMoved { position, data, .. } =&gt; {
+<a href=#825 id=825 data-nosnippet>825</a>            (FileDragPhase::Move, position, data)
+<a href=#826 id=826 data-nosnippet>826</a>        }
+<a href=#827 id=827 data-nosnippet>827</a>        baseview::MouseEvent::DragDropped { position, data, .. } =&gt; {
+<a href=#828 id=828 data-nosnippet>828</a>            (FileDragPhase::Drop, position, data)
+<a href=#829 id=829 data-nosnippet>829</a>        }
+<a href=#830 id=830 data-nosnippet>830</a>        baseview::MouseEvent::DragLeft =&gt; {
+<a href=#831 id=831 data-nosnippet>831</a>            <span class="kw">let </span>leave =
+<a href=#832 id=832 data-nosnippet>832</a>                FileDragEvent { phase: FileDragPhase::Leave, files: Vec::new(), position: <span class="prelude-val">None </span>};
+<a href=#833 id=833 data-nosnippet>833</a>            cx.emit_window_event(Entity::root(), leave);
+<a href=#834 id=834 data-nosnippet>834</a>            <span class="kw">return</span>;
+<a href=#835 id=835 data-nosnippet>835</a>        }
+<a href=#836 id=836 data-nosnippet>836</a>        <span class="kw">_ </span>=&gt; <span class="kw">return</span>,
+<a href=#837 id=837 data-nosnippet>837</a>    };
+<a href=#838 id=838 data-nosnippet>838</a>
+<a href=#839 id=839 data-nosnippet>839</a>    <span class="kw">match </span>data {
+<a href=#840 id=840 data-nosnippet>840</a>        baseview::DropData::Files(files) <span class="kw">if </span>!files.is_empty() =&gt; {
+<a href=#841 id=841 data-nosnippet>841</a>            <span class="comment">// On macOS, baseview 0.4.2 reports drag positions in window coordinates from the
+<a href=#842 id=842 data-nosnippet>842</a>            // bottom left rather than the view's top left like `CursorMoved`, so y comes out
+<a href=#843 id=843 data-nosnippet>843</a>            // flipped (and offset in a parented view). RustAudio/baseview#371 fixes this in
+<a href=#844 id=844 data-nosnippet>844</a>            // baseview. Once vizia uses a baseview release that includes it, drag positions
+<a href=#845 id=845 data-nosnippet>845</a>            // match `CursorMoved` and this note can go.
+<a href=#846 id=846 data-nosnippet>846</a>            </span><span class="kw">let </span>position = <span class="prelude-val">Some</span>((position.x <span class="kw">as </span>f32, position.y <span class="kw">as </span>f32));
+<a href=#847 id=847 data-nosnippet>847</a>            cx.emit_window_event(Entity::root(), FileDragEvent { phase, files, position });
+<a href=#848 id=848 data-nosnippet>848</a>        }
+<a href=#849 id=849 data-nosnippet>849</a>
+<a href=#850 id=850 data-nosnippet>850</a>        <span class="comment">// A drop without any files still ends the drag.
+<a href=#851 id=851 data-nosnippet>851</a>        </span><span class="kw">_ if </span>phase == FileDragPhase::Drop =&gt; {
+<a href=#852 id=852 data-nosnippet>852</a>            <span class="kw">let </span>leave =
+<a href=#853 id=853 data-nosnippet>853</a>                FileDragEvent { phase: FileDragPhase::Leave, files: Vec::new(), position: <span class="prelude-val">None </span>};
+<a href=#854 id=854 data-nosnippet>854</a>            cx.emit_window_event(Entity::root(), leave);
+<a href=#855 id=855 data-nosnippet>855</a>        }
+<a href=#856 id=856 data-nosnippet>856</a>
+<a href=#857 id=857 data-nosnippet>857</a>        <span class="kw">_ </span>=&gt; {}
+<a href=#858 id=858 data-nosnippet>858</a>    }
+<a href=#859 id=859 data-nosnippet>859</a>}
+<a href=#860 id=860 data-nosnippet>860</a>
+<a href=#861 id=861 data-nosnippet>861</a><span class="kw">fn </span>translate_mouse_button(button: baseview::MouseButton) -&gt; MouseButton {
+<a href=#862 id=862 data-nosnippet>862</a>    <span class="kw">match </span>button {
+<a href=#863 id=863 data-nosnippet>863</a>        baseview::MouseButton::Left =&gt; MouseButton::Left,
+<a href=#864 id=864 data-nosnippet>864</a>        baseview::MouseButton::Right =&gt; MouseButton::Right,
+<a href=#865 id=865 data-nosnippet>865</a>        baseview::MouseButton::Middle =&gt; MouseButton::Middle,
+<a href=#866 id=866 data-nosnippet>866</a>        baseview::MouseButton::Other(id) =&gt; MouseButton::Other(id <span class="kw">as </span>u16),
+<a href=#867 id=867 data-nosnippet>867</a>        baseview::MouseButton::Back =&gt; MouseButton::Other(<span class="number">4</span>),
+<a href=#868 id=868 data-nosnippet>868</a>        baseview::MouseButton::Forward =&gt; MouseButton::Other(<span class="number">5</span>),
+<a href=#869 id=869 data-nosnippet>869</a>        <span class="kw">_ </span>=&gt; MouseButton::Other(<span class="number">0</span>),
+<a href=#870 id=870 data-nosnippet>870</a>    }
+<a href=#871 id=871 data-nosnippet>871</a>}
+<a href=#872 id=872 data-nosnippet>872</a>
+<a href=#873 id=873 data-nosnippet>873</a><span class="kw">fn </span>translate_mouse_cursor(icon: CursorIcon) -&gt; baseview::MouseCursor {
+<a href=#874 id=874 data-nosnippet>874</a>    <span class="kw">match </span>icon {
+<a href=#875 id=875 data-nosnippet>875</a>        CursorIcon::Default | CursorIcon::Arrow =&gt; baseview::MouseCursor::Default,
+<a href=#876 id=876 data-nosnippet>876</a>        CursorIcon::None =&gt; baseview::MouseCursor::Hidden,
+<a href=#877 id=877 data-nosnippet>877</a>        CursorIcon::Cell =&gt; baseview::MouseCursor::Cell,
+<a href=#878 id=878 data-nosnippet>878</a>        CursorIcon::Crosshair =&gt; baseview::MouseCursor::Crosshair,
+<a href=#879 id=879 data-nosnippet>879</a>        CursorIcon::Text =&gt; baseview::MouseCursor::Text,
+<a href=#880 id=880 data-nosnippet>880</a>        CursorIcon::VerticalText =&gt; baseview::MouseCursor::VerticalText,
+<a href=#881 id=881 data-nosnippet>881</a>        CursorIcon::ContextMenu =&gt; baseview::MouseCursor::Default,
+<a href=#882 id=882 data-nosnippet>882</a>        CursorIcon::Help =&gt; baseview::MouseCursor::Help,
+<a href=#883 id=883 data-nosnippet>883</a>        CursorIcon::Hand =&gt; baseview::MouseCursor::Hand,
+<a href=#884 id=884 data-nosnippet>884</a>        CursorIcon::Progress =&gt; baseview::MouseCursor::PtrWorking,
+<a href=#885 id=885 data-nosnippet>885</a>        CursorIcon::Wait =&gt; baseview::MouseCursor::Working,
+<a href=#886 id=886 data-nosnippet>886</a>        CursorIcon::Alias =&gt; baseview::MouseCursor::Alias,
+<a href=#887 id=887 data-nosnippet>887</a>        CursorIcon::Copy =&gt; baseview::MouseCursor::Copy,
+<a href=#888 id=888 data-nosnippet>888</a>        CursorIcon::Move =&gt; baseview::MouseCursor::Move,
+<a href=#889 id=889 data-nosnippet>889</a>        CursorIcon::NoDrop =&gt; baseview::MouseCursor::NotAllowed,
+<a href=#890 id=890 data-nosnippet>890</a>        CursorIcon::NotAllowed =&gt; baseview::MouseCursor::NotAllowed,
+<a href=#891 id=891 data-nosnippet>891</a>        CursorIcon::Grab =&gt; baseview::MouseCursor::Hand,
+<a href=#892 id=892 data-nosnippet>892</a>        CursorIcon::Grabbing =&gt; baseview::MouseCursor::HandGrabbing,
+<a href=#893 id=893 data-nosnippet>893</a>        CursorIcon::ZoomIn =&gt; baseview::MouseCursor::ZoomIn,
+<a href=#894 id=894 data-nosnippet>894</a>        CursorIcon::ZoomOut =&gt; baseview::MouseCursor::ZoomOut,
+<a href=#895 id=895 data-nosnippet>895</a>        CursorIcon::NResize =&gt; baseview::MouseCursor::NResize,
+<a href=#896 id=896 data-nosnippet>896</a>        CursorIcon::EResize =&gt; baseview::MouseCursor::EResize,
+<a href=#897 id=897 data-nosnippet>897</a>        CursorIcon::SResize =&gt; baseview::MouseCursor::SResize,
+<a href=#898 id=898 data-nosnippet>898</a>        CursorIcon::WResize =&gt; baseview::MouseCursor::WResize,
+<a href=#899 id=899 data-nosnippet>899</a>        CursorIcon::NeResize =&gt; baseview::MouseCursor::NeResize,
+<a href=#900 id=900 data-nosnippet>900</a>        CursorIcon::NwResize =&gt; baseview::MouseCursor::NwResize,
+<a href=#901 id=901 data-nosnippet>901</a>        CursorIcon::SeResize =&gt; baseview::MouseCursor::SeResize,
+<a href=#902 id=902 data-nosnippet>902</a>        CursorIcon::SwResize =&gt; baseview::MouseCursor::SwResize,
+<a href=#903 id=903 data-nosnippet>903</a>        CursorIcon::EwResize =&gt; baseview::MouseCursor::EwResize,
+<a href=#904 id=904 data-nosnippet>904</a>        CursorIcon::NsResize =&gt; baseview::MouseCursor::NsResize,
+<a href=#905 id=905 data-nosnippet>905</a>        CursorIcon::NeswResize =&gt; baseview::MouseCursor::NeswResize,
+<a href=#906 id=906 data-nosnippet>906</a>        CursorIcon::NwseResize =&gt; baseview::MouseCursor::NwseResize,
+<a href=#907 id=907 data-nosnippet>907</a>        CursorIcon::AllScroll =&gt; baseview::MouseCursor::AllScroll,
+<a href=#908 id=908 data-nosnippet>908</a>        CursorIcon::ColResize =&gt; baseview::MouseCursor::ColResize,
+<a href=#909 id=909 data-nosnippet>909</a>        CursorIcon::RowResize =&gt; baseview::MouseCursor::RowResize,
+<a href=#910 id=910 data-nosnippet>910</a>    }
+<a href=#911 id=911 data-nosnippet>911</a>}
+<a href=#912 id=912 data-nosnippet>912</a>
+<a href=#913 id=913 data-nosnippet>913</a><span class="attr">#[cfg(test)]
+<a href=#914 id=914 data-nosnippet>914</a></span><span class="kw">mod </span>tests {
+<a href=#915 id=915 data-nosnippet>915</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#916 id=916 data-nosnippet>916</a>    <span class="kw">use </span>std::{cell::RefCell, rc::Rc};
+<a href=#917 id=917 data-nosnippet>917</a>
+<a href=#918 id=918 data-nosnippet>918</a>    <span class="attr">#[test]
+<a href=#919 id=919 data-nosnippet>919</a>    </span><span class="kw">fn </span>window_focus_changes_reach_the_root_in_order() {
+<a href=#920 id=920 data-nosnippet>920</a>        <span class="kw">let </span><span class="kw-2">mut </span>cx = BackendContext::new(Context::default());
+<a href=#921 id=921 data-nosnippet>921</a>        <span class="kw">let </span>child = Element::new(cx.context()).entity();
+<a href=#922 id=922 data-nosnippet>922</a>        <span class="kw">let </span>received = Rc::new(RefCell::new(Vec::new()));
+<a href=#923 id=923 data-nosnippet>923</a>        <span class="kw">let </span>log = received.clone();
+<a href=#924 id=924 data-nosnippet>924</a>        cx.context().add_global_listener(<span class="kw">move </span>|<span class="kw">_</span>, event| {
+<a href=#925 id=925 data-nosnippet>925</a>            event.map(|window_event: <span class="kw-2">&amp;</span>WindowEvent, meta| {
+<a href=#926 id=926 data-nosnippet>926</a>                <span class="kw">if let </span>WindowEvent::WindowFocused(focused) = window_event {
+<a href=#927 id=927 data-nosnippet>927</a>                    log.borrow_mut().push((<span class="kw-2">*</span>focused, meta.origin, meta.target));
+<a href=#928 id=928 data-nosnippet>928</a>                }
+<a href=#929 id=929 data-nosnippet>929</a>            });
+<a href=#930 id=930 data-nosnippet>930</a>        });
+<a href=#931 id=931 data-nosnippet>931</a>
+<a href=#932 id=932 data-nosnippet>932</a>        <span class="comment">// The events go to the window, not whichever view happens to be current.
+<a href=#933 id=933 data-nosnippet>933</a>        </span>cx.set_current(child);
+<a href=#934 id=934 data-nosnippet>934</a>        <span class="kw">for </span>event <span class="kw">in </span>[
+<a href=#935 id=935 data-nosnippet>935</a>            baseview::WindowEvent::Focused,
+<a href=#936 id=936 data-nosnippet>936</a>            baseview::WindowEvent::Unfocused,
+<a href=#937 id=937 data-nosnippet>937</a>            baseview::WindowEvent::Focused,
+<a href=#938 id=938 data-nosnippet>938</a>        ] {
+<a href=#939 id=939 data-nosnippet>939</a>            handle_window_event(<span class="kw-2">&amp;mut </span>cx, event);
+<a href=#940 id=940 data-nosnippet>940</a>        }
+<a href=#941 id=941 data-nosnippet>941</a>        EventManager::new().flush_events(cx.context(), |<span class="kw">_</span>| {});
+<a href=#942 id=942 data-nosnippet>942</a>
+<a href=#943 id=943 data-nosnippet>943</a>        <span class="kw">let </span>root = Entity::root();
+<a href=#944 id=944 data-nosnippet>944</a>        <span class="macro">assert_eq!</span>(
+<a href=#945 id=945 data-nosnippet>945</a>            <span class="kw-2">*</span>received.borrow(),
+<a href=#946 id=946 data-nosnippet>946</a>            [(<span class="bool-val">true</span>, root, root), (<span class="bool-val">false</span>, root, root), (<span class="bool-val">true</span>, root, root)]
+<a href=#947 id=947 data-nosnippet>947</a>        );
+<a href=#948 id=948 data-nosnippet>948</a>    }
+<a href=#949 id=949 data-nosnippet>949</a>
+<a href=#950 id=950 data-nosnippet>950</a>    <span class="attr">#[test]
+<a href=#951 id=951 data-nosnippet>951</a>    </span><span class="kw">fn </span>file_drags_reach_the_window_with_their_paths_and_position() {
+<a href=#952 id=952 data-nosnippet>952</a>        <span class="kw">use </span>FileDragPhase::{Drop <span class="kw">as </span>Dropped, Enter, Leave, Move};
+<a href=#953 id=953 data-nosnippet>953</a>        <span class="kw">use </span>std::path::PathBuf;
+<a href=#954 id=954 data-nosnippet>954</a>
+<a href=#955 id=955 data-nosnippet>955</a>        <span class="kw">let </span>root = Entity::root();
+<a href=#956 id=956 data-nosnippet>956</a>        <span class="kw">let </span><span class="kw-2">mut </span>cx = BackendContext::new(Context::default());
+<a href=#957 id=957 data-nosnippet>957</a>        cx.context().windows.insert(root, WindowState::default());
+<a href=#958 id=958 data-nosnippet>958</a>        <span class="kw">let </span>received = Rc::new(RefCell::new(Vec::new()));
+<a href=#959 id=959 data-nosnippet>959</a>        <span class="kw">let </span>log = received.clone();
+<a href=#960 id=960 data-nosnippet>960</a>        cx.context().add_global_listener(<span class="kw">move </span>|<span class="kw">_</span>, event| {
+<a href=#961 id=961 data-nosnippet>961</a>            event.map(|window_event: <span class="kw-2">&amp;</span>WindowEvent, meta| <span class="kw">match </span>window_event {
+<a href=#962 id=962 data-nosnippet>962</a>                WindowEvent::FileDrag(drag) =&gt; log.borrow_mut().push((meta.target, drag.clone())),
+<a href=#963 id=963 data-nosnippet>963</a>                WindowEvent::Drop(DropData::Files(files)) =&gt; log.borrow_mut().push((
+<a href=#964 id=964 data-nosnippet>964</a>                    meta.target,
+<a href=#965 id=965 data-nosnippet>965</a>                    FileDragEvent { phase: Dropped, files: files.clone(), position: <span class="prelude-val">None </span>},
+<a href=#966 id=966 data-nosnippet>966</a>                )),
+<a href=#967 id=967 data-nosnippet>967</a>                <span class="kw">_ </span>=&gt; {}
+<a href=#968 id=968 data-nosnippet>968</a>            });
+<a href=#969 id=969 data-nosnippet>969</a>        });
+<a href=#970 id=970 data-nosnippet>970</a>
+<a href=#971 id=971 data-nosnippet>971</a>        <span class="kw">let </span>files = [<span class="string">"one.txt"</span>, <span class="string">"two.txt"</span>, <span class="string">"three.txt"</span>].map(PathBuf::from).to_vec();
+<a href=#972 id=972 data-nosnippet>972</a>        <span class="kw">let </span>data = || baseview::DropData::Files(files.clone());
+<a href=#973 id=973 data-nosnippet>973</a>        <span class="kw">let </span>at = |x| baseview::dpi::PhysicalPosition::new(x, <span class="number">20.0</span>);
+<a href=#974 id=974 data-nosnippet>974</a>        <span class="kw">let </span>modifiers = vizia_input::KeyboardModifiers::empty();
+<a href=#975 id=975 data-nosnippet>975</a>        <span class="kw">for </span>event <span class="kw">in </span>[
+<a href=#976 id=976 data-nosnippet>976</a>            baseview::MouseEvent::DragEntered { position: at(<span class="number">10.0</span>), modifiers, data: data() },
+<a href=#977 id=977 data-nosnippet>977</a>            baseview::MouseEvent::DragMoved { position: at(<span class="number">12.0</span>), modifiers, data: data() },
+<a href=#978 id=978 data-nosnippet>978</a>            baseview::MouseEvent::DragLeft,
+<a href=#979 id=979 data-nosnippet>979</a>            baseview::MouseEvent::DragEntered { position: at(<span class="number">14.0</span>), modifiers, data: data() },
+<a href=#980 id=980 data-nosnippet>980</a>            baseview::MouseEvent::DragDropped { position: at(<span class="number">16.0</span>), modifiers, data: data() },
+<a href=#981 id=981 data-nosnippet>981</a>            <span class="comment">// A drop without any files still ends the drag.
+<a href=#982 id=982 data-nosnippet>982</a>            </span>baseview::MouseEvent::DragEntered { position: at(<span class="number">18.0</span>), modifiers, data: data() },
+<a href=#983 id=983 data-nosnippet>983</a>            baseview::MouseEvent::DragDropped {
+<a href=#984 id=984 data-nosnippet>984</a>                position: at(<span class="number">20.0</span>),
+<a href=#985 id=985 data-nosnippet>985</a>                modifiers,
+<a href=#986 id=986 data-nosnippet>986</a>                data: baseview::DropData::None,
+<a href=#987 id=987 data-nosnippet>987</a>            },
+<a href=#988 id=988 data-nosnippet>988</a>        ] {
+<a href=#989 id=989 data-nosnippet>989</a>            handle_file_drag(<span class="kw-2">&amp;mut </span>cx, event);
+<a href=#990 id=990 data-nosnippet>990</a>        }
+<a href=#991 id=991 data-nosnippet>991</a>        EventManager::new().flush_events(cx.context(), |<span class="kw">_</span>| {});
+<a href=#992 id=992 data-nosnippet>992</a>
+<a href=#993 id=993 data-nosnippet>993</a>        <span class="kw">let </span>drag = |phase, position| FileDragEvent { phase, files: files.clone(), position };
+<a href=#994 id=994 data-nosnippet>994</a>        <span class="kw">let </span>at = |x| <span class="prelude-val">Some</span>((x, <span class="number">20.0</span>));
+<a href=#995 id=995 data-nosnippet>995</a>        <span class="macro">assert_eq!</span>(
+<a href=#996 id=996 data-nosnippet>996</a>            <span class="kw-2">*</span>received.borrow(),
+<a href=#997 id=997 data-nosnippet>997</a>            [
+<a href=#998 id=998 data-nosnippet>998</a>                (root, drag(Enter, at(<span class="number">10.0</span>))),
+<a href=#999 id=999 data-nosnippet>999</a>                (root, drag(Move, at(<span class="number">12.0</span>))),
+<a href=#1000 id=1000 data-nosnippet>1000</a>                (root, drag(Leave, at(<span class="number">12.0</span>))),
+<a href=#1001 id=1001 data-nosnippet>1001</a>                (root, drag(Enter, at(<span class="number">14.0</span>))),
+<a href=#1002 id=1002 data-nosnippet>1002</a>                (root, drag(Dropped, at(<span class="number">16.0</span>))),
+<a href=#1003 id=1003 data-nosnippet>1003</a>                <span class="comment">// The three paths arrive as one drop.
+<a href=#1004 id=1004 data-nosnippet>1004</a>                </span>(root, drag(Dropped, <span class="prelude-val">None</span>)),
+<a href=#1005 id=1005 data-nosnippet>1005</a>                (root, drag(Leave, at(<span class="number">16.0</span>))),
+<a href=#1006 id=1006 data-nosnippet>1006</a>                (root, drag(Enter, at(<span class="number">18.0</span>))),
+<a href=#1007 id=1007 data-nosnippet>1007</a>                (root, drag(Leave, at(<span class="number">18.0</span>))),
+<a href=#1008 id=1008 data-nosnippet>1008</a>            ]
+<a href=#1009 id=1009 data-nosnippet>1009</a>        );
+<a href=#1010 id=1010 data-nosnippet>1010</a>    }
+<a href=#1011 id=1011 data-nosnippet>1011</a>
+<a href=#1012 id=1012 data-nosnippet>1012</a>    <span class="attr">#[test]
+<a href=#1013 id=1013 data-nosnippet>1013</a>    </span><span class="kw">fn </span>size_limit_builders_set_the_window_description() {
+<a href=#1014 id=1014 data-nosnippet>1014</a>        <span class="kw">let </span>app = Application::new(|<span class="kw">_</span>| {})
+<a href=#1015 id=1015 data-nosnippet>1015</a>            .min_inner_size(<span class="prelude-val">Some</span>((<span class="number">300</span>, <span class="number">200</span>)))
+<a href=#1016 id=1016 data-nosnippet>1016</a>            .max_inner_size(<span class="prelude-val">Some</span>((<span class="number">1200</span>, <span class="number">900</span>)));
+<a href=#1017 id=1017 data-nosnippet>1017</a>
+<a href=#1018 id=1018 data-nosnippet>1018</a>        <span class="macro">assert_eq!</span>(app.window_description.min_inner_size, <span class="prelude-val">Some</span>(WindowSize::new(<span class="number">300</span>, <span class="number">200</span>)));
+<a href=#1019 id=1019 data-nosnippet>1019</a>        <span class="macro">assert_eq!</span>(app.window_description.max_inner_size, <span class="prelude-val">Some</span>(WindowSize::new(<span class="number">1200</span>, <span class="number">900</span>)));
+<a href=#1020 id=1020 data-nosnippet>1020</a>
+<a href=#1021 id=1021 data-nosnippet>1021</a>        <span class="kw">let </span>app = app.min_inner_size(<span class="prelude-val">None</span>::&lt;WindowSize&gt;).max_inner_size(<span class="prelude-val">None</span>::&lt;WindowSize&gt;);
+<a href=#1022 id=1022 data-nosnippet>1022</a>
+<a href=#1023 id=1023 data-nosnippet>1023</a>        <span class="macro">assert_eq!</span>(app.window_description.min_inner_size, <span class="prelude-val">None</span>);
+<a href=#1024 id=1024 data-nosnippet>1024</a>        <span class="macro">assert_eq!</span>(app.window_description.max_inner_size, <span class="prelude-val">None</span>);
+<a href=#1025 id=1025 data-nosnippet>1025</a>    }
+<a href=#1026 id=1026 data-nosnippet>1026</a>}
 </code></pre></div></section></main></body></html>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["DropData","WindowEvent"]};
+window.SIDEBAR_ITEMS = {"enum":["DropData","FileDragPhase","WindowEvent"],"struct":["FileDragEvent"]};

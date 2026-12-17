@@ -25,11 +25,11 @@
 <a href=#25 id=25 data-nosnippet>25</a>
 <a href=#26 id=26 data-nosnippet>26</a>    <span class="comment">// Skip non-displayed widgets, and widgets inside one. Nothing above `lock_focus_to` is checked,
 <a href=#27 id=27 data-nosnippet>27</a>    // because a dialog can be built before the styles that show its parents are applied.
-<a href=#28 id=28 data-nosnippet>28</a>    </span><span class="kw">let </span>hidden_parent = node
-<a href=#29 id=29 data-nosnippet>29</a>        .parent_iter(tree)
-<a href=#30 id=30 data-nosnippet>30</a>        .take_while(|entity| <span class="kw-2">*</span>entity != lock_focus_to)
-<a href=#31 id=31 data-nosnippet>31</a>        .any(|entity| style.is_hidden(entity));
-<a href=#32 id=32 data-nosnippet>32</a>    <span class="kw">if </span>style.is_hidden(node) || hidden_parent {
+<a href=#28 id=28 data-nosnippet>28</a>    </span><span class="kw">let </span>hidden_parent =
+<a href=#29 id=29 data-nosnippet>29</a>        node.parent_iter(tree).take_while(|entity| <span class="kw-2">*</span>entity != lock_focus_to).any(|entity| {
+<a href=#30 id=30 data-nosnippet>30</a>            style.is_hidden(entity) || style.hidden.get(entity).copied().unwrap_or(<span class="bool-val">false</span>)
+<a href=#31 id=31 data-nosnippet>31</a>        });
+<a href=#32 id=32 data-nosnippet>32</a>    <span class="kw">if </span>style.is_hidden(node) || style.hidden.get(node).copied().unwrap_or(<span class="bool-val">false</span>) || hidden_parent {
 <a href=#33 id=33 data-nosnippet>33</a>        <span class="kw">return </span><span class="bool-val">false</span>;
 <a href=#34 id=34 data-nosnippet>34</a>    }
 <a href=#35 id=35 data-nosnippet>35</a>
@@ -60,7 +60,7 @@
 <a href=#60 id=60 data-nosnippet>60</a>    FocusTreeIterator::new(
 <a href=#61 id=61 data-nosnippet>61</a>        tree,
 <a href=#62 id=62 data-nosnippet>62</a>        DoubleEndedTreeTour::new(<span class="prelude-val">Some</span>(node), <span class="prelude-val">Some</span>(Entity::root())),
-<a href=#63 id=63 data-nosnippet>63</a>        |node| style.is_hidden(node),
+<a href=#63 id=63 data-nosnippet>63</a>        |node| style.is_hidden(node) || style.hidden.get(node).copied().unwrap_or(<span class="bool-val">false</span>),
 <a href=#64 id=64 data-nosnippet>64</a>    )
 <a href=#65 id=65 data-nosnippet>65</a>    .skip(<span class="number">1</span>)
 <a href=#66 id=66 data-nosnippet>66</a>    .find(|node| is_navigatable(tree, style, <span class="kw-2">*</span>node, lock_focus_to))
@@ -83,15 +83,16 @@
 <a href=#83 id=83 data-nosnippet>83</a>            <span class="comment">// Check if any ancestors are not displayed, up to `lock_focus_to` like `is_navigatable`.
 <a href=#84 id=84 data-nosnippet>84</a>            // TODO: Think of a better way to do thus.
 <a href=#85 id=85 data-nosnippet>85</a>            </span><span class="kw">for </span>ancestor <span class="kw">in </span>node.parent_iter(tree).take_while(|entity| <span class="kw-2">*</span>entity != lock_focus_to) {
-<a href=#86 id=86 data-nosnippet>86</a>                <span class="kw">if </span>style.is_hidden(ancestor) {
-<a href=#87 id=87 data-nosnippet>87</a>                    <span class="kw">return </span><span class="bool-val">true</span>;
-<a href=#88 id=88 data-nosnippet>88</a>                }
-<a href=#89 id=89 data-nosnippet>89</a>            }
-<a href=#90 id=90 data-nosnippet>90</a>
-<a href=#91 id=91 data-nosnippet>91</a>            <span class="bool-val">false
-<a href=#92 id=92 data-nosnippet>92</a>        </span>},
-<a href=#93 id=93 data-nosnippet>93</a>    );
-<a href=#94 id=94 data-nosnippet>94</a>    iter.next_back();
-<a href=#95 id=95 data-nosnippet>95</a>    iter.rfind(|node| is_navigatable(tree, style, <span class="kw-2">*</span>node, lock_focus_to))
-<a href=#96 id=96 data-nosnippet>96</a>}
+<a href=#86 id=86 data-nosnippet>86</a>                <span class="kw">if </span>style.is_hidden(ancestor) || style.hidden.get(ancestor).copied().unwrap_or(<span class="bool-val">false</span>)
+<a href=#87 id=87 data-nosnippet>87</a>                {
+<a href=#88 id=88 data-nosnippet>88</a>                    <span class="kw">return </span><span class="bool-val">true</span>;
+<a href=#89 id=89 data-nosnippet>89</a>                }
+<a href=#90 id=90 data-nosnippet>90</a>            }
+<a href=#91 id=91 data-nosnippet>91</a>
+<a href=#92 id=92 data-nosnippet>92</a>            <span class="bool-val">false
+<a href=#93 id=93 data-nosnippet>93</a>        </span>},
+<a href=#94 id=94 data-nosnippet>94</a>    );
+<a href=#95 id=95 data-nosnippet>95</a>    iter.next_back();
+<a href=#96 id=96 data-nosnippet>96</a>    iter.rfind(|node| is_navigatable(tree, style, <span class="kw-2">*</span>node, lock_focus_to))
+<a href=#97 id=97 data-nosnippet>97</a>}
 </code></pre></div></section></main></body></html>

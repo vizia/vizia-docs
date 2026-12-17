@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["EnvironmentEvent","ThemeMode"],"struct":["Environment"]};
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_SCROLL_SPEED"],"enum":["EnvironmentEvent","ThemeMode"],"struct":["Environment"]};

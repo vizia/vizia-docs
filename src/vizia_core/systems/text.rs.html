@@ -69,7 +69,7 @@
 <a href=#69 id=69 data-nosnippet>69</a>                .copied()
 <a href=#70 id=70 data-nosnippet>70</a>                .unwrap_or_default()
 <a href=#71 id=71 data-nosnippet>71</a>                .to_px(bounds.width(), <span class="number">0.0</span>)
-<a href=#72 id=72 data-nosnippet>72</a>                * cx.style.scale_factor();
+<a href=#72 id=72 data-nosnippet>72</a>                * cx.style.scale_factor(entity);
 <a href=#73 id=73 data-nosnippet>73</a>            <span class="kw">let </span><span class="kw-2">mut </span>padding_right = cx
 <a href=#74 id=74 data-nosnippet>74</a>                .style
 <a href=#75 id=75 data-nosnippet>75</a>                .padding_right
@@ -77,7 +77,7 @@
 <a href=#77 id=77 data-nosnippet>77</a>                .copied()
 <a href=#78 id=78 data-nosnippet>78</a>                .unwrap_or_default()
 <a href=#79 id=79 data-nosnippet>79</a>                .to_px(bounds.width(), <span class="number">0.0</span>)
-<a href=#80 id=80 data-nosnippet>80</a>                * cx.style.scale_factor();
+<a href=#80 id=80 data-nosnippet>80</a>                * cx.style.scale_factor(entity);
 <a href=#81 id=81 data-nosnippet>81</a>            <span class="kw">let </span>padding_top = cx
 <a href=#82 id=82 data-nosnippet>82</a>                .style
 <a href=#83 id=83 data-nosnippet>83</a>                .padding_top
@@ -85,7 +85,7 @@
 <a href=#85 id=85 data-nosnippet>85</a>                .copied()
 <a href=#86 id=86 data-nosnippet>86</a>                .unwrap_or_default()
 <a href=#87 id=87 data-nosnippet>87</a>                .to_px(bounds.width(), <span class="number">0.0</span>)
-<a href=#88 id=88 data-nosnippet>88</a>                * cx.style.scale_factor();
+<a href=#88 id=88 data-nosnippet>88</a>                * cx.style.scale_factor(entity);
 <a href=#89 id=89 data-nosnippet>89</a>
 <a href=#90 id=90 data-nosnippet>90</a>            <span class="kw">if </span>resolved_text_direction(<span class="kw-2">&amp;</span>cx.style, entity) == Direction::RightToLeft {
 <a href=#91 id=91 data-nosnippet>91</a>                std::mem::swap(<span class="kw-2">&amp;mut </span>padding_left, <span class="kw-2">&amp;mut </span>padding_right);
@@ -160,7 +160,7 @@
 <a href=#160 id=160 data-nosnippet>160</a>    paragraph: <span class="kw-2">&amp;</span>Paragraph,
 <a href=#161 id=161 data-nosnippet>161</a>) -&gt; (f32, f32) {
 <a href=#162 id=162 data-nosnippet>162</a>    <span class="kw">let </span>to_physical = |padding: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>Units&gt;| <span class="kw">match </span>padding {
-<a href=#163 id=163 data-nosnippet>163</a>        <span class="prelude-val">Some</span>(Units::Pixels(val)) =&gt; style.logical_to_physical(<span class="kw-2">*</span>val),
+<a href=#163 id=163 data-nosnippet>163</a>        <span class="prelude-val">Some</span>(Units::Pixels(val)) =&gt; style.logical_to_physical(entity, <span class="kw-2">*</span>val),
 <a href=#164 id=164 data-nosnippet>164</a>        <span class="kw">_ </span>=&gt; <span class="number">0.0</span>,
 <a href=#165 id=165 data-nosnippet>165</a>    };
 <a href=#166 id=166 data-nosnippet>166</a>    <span class="kw">let </span>padding_top = to_physical(style.padding_top.get(entity));
@@ -260,7 +260,7 @@
 <a href=#260 id=260 data-nosnippet>260</a>            .set_force_strut_height(<span class="bool-val">true</span>)
 <a href=#261 id=261 data-nosnippet>261</a>            .set_height_override(<span class="bool-val">true</span>)
 <a href=#262 id=262 data-nosnippet>262</a>            .set_height(<span class="number">1.0</span>)
-<a href=#263 id=263 data-nosnippet>263</a>            .set_font_size(line_height_px * style.scale_factor());
+<a href=#263 id=263 data-nosnippet>263</a>            .set_font_size(line_height_px * style.scale_factor(entity));
 <a href=#264 id=264 data-nosnippet>264</a>        paragraph_style.set_strut_style(strut_style);
 <a href=#265 id=265 data-nosnippet>265</a>    }
 <a href=#266 id=266 data-nosnippet>266</a>
@@ -429,7 +429,7 @@
 <a href=#429 id=429 data-nosnippet>429</a>            .get_resolved(entity, <span class="kw-2">&amp;</span>style.custom_font_size_props)
 <a href=#430 id=430 data-nosnippet>430</a>            .and_then(|f| f.<span class="number">0</span>.to_px())
 <a href=#431 id=431 data-nosnippet>431</a>            .unwrap_or(<span class="number">16.0</span>);
-<a href=#432 id=432 data-nosnippet>432</a>        text_style.set_font_size(font_size * style.scale_factor());
+<a href=#432 id=432 data-nosnippet>432</a>        text_style.set_font_size(font_size * style.scale_factor(entity));
 <a href=#433 id=433 data-nosnippet>433</a>
 <a href=#434 id=434 data-nosnippet>434</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(letter_spacing) =
 <a href=#435 id=435 data-nosnippet>435</a>            style.letter_spacing.get_resolved(entity, <span class="kw-2">&amp;</span>style.custom_letter_spacing_props)
@@ -438,7 +438,7 @@
 <a href=#438 id=438 data-nosnippet>438</a>                LetterSpacing::Normal =&gt; <span class="number">0.0</span>,
 <a href=#439 id=439 data-nosnippet>439</a>                LetterSpacing::Length(length) =&gt; length.to_px().unwrap_or(<span class="number">0.0</span>),
 <a href=#440 id=440 data-nosnippet>440</a>            };
-<a href=#441 id=441 data-nosnippet>441</a>            text_style.set_letter_spacing(spacing * style.scale_factor());
+<a href=#441 id=441 data-nosnippet>441</a>            text_style.set_letter_spacing(spacing * style.scale_factor(entity));
 <a href=#442 id=442 data-nosnippet>442</a>        }
 <a href=#443 id=443 data-nosnippet>443</a>
 <a href=#444 id=444 data-nosnippet>444</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(line_height) =
@@ -547,7 +547,7 @@
 <a href=#547 id=547 data-nosnippet>547</a>        .font_size(size);
 <a href=#548 id=548 data-nosnippet>548</a>        <span class="kw">let </span>sibling = Label::new(<span class="kw-2">&amp;mut </span>cx, <span class="string">"sibling"</span>).font_size(<span class="number">9.0</span>).entity();
 <a href=#549 id=549 data-nosnippet>549</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#550 id=550 data-nosnippet>550</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#550 id=550 data-nosnippet>550</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#551 id=551 data-nosnippet>551</a>
 <a href=#552 id=552 data-nosnippet>552</a>        <span class="kw">for </span>logical_size <span class="kw">in </span>[<span class="number">16.0</span>, <span class="number">10.0</span>, <span class="number">16.0</span>] {
 <a href=#553 id=553 data-nosnippet>553</a>            size.set(logical_size);
@@ -662,7 +662,7 @@
 <a href=#662 id=662 data-nosnippet>662</a>        })
 <a href=#663 id=663 data-nosnippet>663</a>        .entity();
 <a href=#664 id=664 data-nosnippet>664</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#665 id=665 data-nosnippet>665</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#665 id=665 data-nosnippet>665</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#666 id=666 data-nosnippet>666</a>        <span class="comment">// The first pass links the inline values of the whole tree.
 <a href=#667 id=667 data-nosnippet>667</a>        </span>binding_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#668 id=668 data-nosnippet>668</a>        style_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
@@ -708,7 +708,7 @@
 <a href=#708 id=708 data-nosnippet>708</a>        .entity();
 <a href=#709 id=709 data-nosnippet>709</a>        <span class="kw">let </span>(own, intermediate) = (own.get(), intermediate.get());
 <a href=#710 id=710 data-nosnippet>710</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#711 id=711 data-nosnippet>711</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#711 id=711 data-nosnippet>711</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#712 id=712 data-nosnippet>712</a>        <span class="comment">// The first pass links the inline values of the whole tree.
 <a href=#713 id=713 data-nosnippet>713</a>        </span>binding_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#714 id=714 data-nosnippet>714</a>        style_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
@@ -1182,7 +1182,7 @@
 <a href=#1182 id=1182 data-nosnippet>1182</a>                .keyframe(<span class="number">1.0</span>, |keyframe| keyframe.font_size(<span class="number">10.0</span>)),
 <a href=#1183 id=1183 data-nosnippet>1183</a>        );
 <a href=#1184 id=1184 data-nosnippet>1184</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1185 id=1185 data-nosnippet>1185</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1185 id=1185 data-nosnippet>1185</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1186 id=1186 data-nosnippet>1186</a>        <span class="comment">// The first frame builds the paragraph before the animation starts.
 <a href=#1187 id=1187 data-nosnippet>1187</a>        </span>binding_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1188 id=1188 data-nosnippet>1188</a>        style_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
@@ -1225,7 +1225,7 @@
 <a href=#1225 id=1225 data-nosnippet>1225</a>                .keyframe(<span class="number">1.0</span>, |keyframe| keyframe.font_size(<span class="number">10.0</span>)),
 <a href=#1226 id=1226 data-nosnippet>1226</a>        );
 <a href=#1227 id=1227 data-nosnippet>1227</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1228 id=1228 data-nosnippet>1228</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1228 id=1228 data-nosnippet>1228</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1229 id=1229 data-nosnippet>1229</a>        frame(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1230 id=1230 data-nosnippet>1230</a>        <span class="macro">assert_eq!</span>(paragraph_font_sizes(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>, label.get()), [<span class="number">32.0</span>]);
 <a href=#1231 id=1231 data-nosnippet>1231</a>
@@ -1250,7 +1250,7 @@
 <a href=#1250 id=1250 data-nosnippet>1250</a>        })
 <a href=#1251 id=1251 data-nosnippet>1251</a>        .font_size(size);
 <a href=#1252 id=1252 data-nosnippet>1252</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1253 id=1253 data-nosnippet>1253</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1253 id=1253 data-nosnippet>1253</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1254 id=1254 data-nosnippet>1254</a>        frame(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1255 id=1255 data-nosnippet>1255</a>        <span class="macro">assert_eq!</span>(paragraph_font_sizes(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>, label.get()), [<span class="number">32.0</span>]);
 <a href=#1256 id=1256 data-nosnippet>1256</a>
@@ -1277,7 +1277,7 @@
 <a href=#1277 id=1277 data-nosnippet>1277</a>                .keyframe(<span class="number">1.0</span>, |keyframe| keyframe.font_size(<span class="number">10.0</span>)),
 <a href=#1278 id=1278 data-nosnippet>1278</a>        );
 <a href=#1279 id=1279 data-nosnippet>1279</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1280 id=1280 data-nosnippet>1280</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1280 id=1280 data-nosnippet>1280</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1281 id=1281 data-nosnippet>1281</a>        frame(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1282 id=1282 data-nosnippet>1282</a>
 <a href=#1283 id=1283 data-nosnippet>1283</a>        backend.<span class="number">0</span>.style.enqueue_animation(
@@ -1357,7 +1357,7 @@
 <a href=#1357 id=1357 data-nosnippet>1357</a>                .keyframe(<span class="number">1.0</span>, |keyframe| keyframe.font_size(<span class="number">10.0</span>)),
 <a href=#1358 id=1358 data-nosnippet>1358</a>        );
 <a href=#1359 id=1359 data-nosnippet>1359</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1360 id=1360 data-nosnippet>1360</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1360 id=1360 data-nosnippet>1360</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1361 id=1361 data-nosnippet>1361</a>        frame(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1362 id=1362 data-nosnippet>1362</a>        <span class="kw">for </span>entity <span class="kw">in </span>[container, animated] {
 <a href=#1363 id=1363 data-nosnippet>1363</a>            backend.<span class="number">0</span>.style.enqueue_animation(
@@ -1421,7 +1421,7 @@
 <a href=#1421 id=1421 data-nosnippet>1421</a>            cx.style.add_keyframe(animation, time, std::slice::from_ref(<span class="kw-2">&amp;</span>property));
 <a href=#1422 id=1422 data-nosnippet>1422</a>        }
 <a href=#1423 id=1423 data-nosnippet>1423</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1424 id=1424 data-nosnippet>1424</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1424 id=1424 data-nosnippet>1424</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1425 id=1425 data-nosnippet>1425</a>        frame(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1426 id=1426 data-nosnippet>1426</a>        <span class="macro">assert_ne!</span>(
 <a href=#1427 id=1427 data-nosnippet>1427</a>            paragraph_extent(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>, label.get()),
@@ -1537,7 +1537,7 @@
 <a href=#1537 id=1537 data-nosnippet>1537</a>        .font_size(size)
 <a href=#1538 id=1538 data-nosnippet>1538</a>        .entity();
 <a href=#1539 id=1539 data-nosnippet>1539</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
-<a href=#1540 id=1540 data-nosnippet>1540</a>        backend.set_scale_factor(<span class="number">2.0</span>);
+<a href=#1540 id=1540 data-nosnippet>1540</a>        backend.set_scale_factor(Entity::root(), <span class="number">2.0</span>);
 <a href=#1541 id=1541 data-nosnippet>1541</a>        binding_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1542 id=1542 data-nosnippet>1542</a>        style_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
 <a href=#1543 id=1543 data-nosnippet>1543</a>        text_system(<span class="kw-2">&amp;mut </span>backend.<span class="number">0</span>);
@@ -1783,7 +1783,7 @@
 <a href=#1783 id=1783 data-nosnippet>1783</a>            (<span class="number">2.0</span>, Direction::LeftToRight, Alignment::TopLeft, <span class="number">70.0</span>, <span class="number">52.0</span>),
 <a href=#1784 id=1784 data-nosnippet>1784</a>            (<span class="number">2.0</span>, Direction::RightToLeft, Alignment::BottomRight, <span class="number">34.0</span>, <span class="number">170.0 </span>- height),
 <a href=#1785 id=1785 data-nosnippet>1785</a>        ] {
-<a href=#1786 id=1786 data-nosnippet>1786</a>            cx.style.dpi_factor = scale;
+<a href=#1786 id=1786 data-nosnippet>1786</a>            cx.style.set_scale_factor(Entity::root(), scale);
 <a href=#1787 id=1787 data-nosnippet>1787</a>            cx.style.direction.insert(label, direction);
 <a href=#1788 id=1788 data-nosnippet>1788</a>            cx.style.alignment.insert(label, alignment);
 <a href=#1789 id=1789 data-nosnippet>1789</a>            <span class="macro">assert_eq!</span>(
@@ -1827,7 +1827,7 @@
 <a href=#1827 id=1827 data-nosnippet>1827</a>        <span class="kw">for </span>scale <span class="kw">in </span>[<span class="number">1.0</span>, <span class="number">1.5</span>] {
 <a href=#1828 id=1828 data-nosnippet>1828</a>            <span class="kw">let </span><span class="kw-2">mut </span>cx = Context::default();
 <a href=#1829 id=1829 data-nosnippet>1829</a>            cx.add_stylesheet(CSS).unwrap();
-<a href=#1830 id=1830 data-nosnippet>1830</a>            cx.style.dpi_factor = scale;
+<a href=#1830 id=1830 data-nosnippet>1830</a>            cx.style.set_scale_factor(Entity::root(), scale);
 <a href=#1831 id=1831 data-nosnippet>1831</a>            <span class="kw">let </span>current = Signal::new(<span class="string">""</span>);
 <a href=#1832 id=1832 data-nosnippet>1832</a>            <span class="kw">let </span>span = std::cell::Cell::new(Entity::null());
 <a href=#1833 id=1833 data-nosnippet>1833</a>            <span class="kw">let </span><span class="kw-2">mut </span>label = Label::rich(<span class="kw-2">&amp;mut </span>cx, <span class="string">"lead "</span>, |cx| {

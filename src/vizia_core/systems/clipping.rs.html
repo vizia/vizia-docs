@@ -111,7 +111,7 @@
 <a href=#111 id=111 data-nosnippet>111</a>}
 <a href=#112 id=112 data-nosnippet>112</a>
 <a href=#113 id=113 data-nosnippet>113</a><span class="kw">fn </span>shape_clip_bounds(style: <span class="kw-2">&amp;</span>Style, entity: Entity, bounds: BoundingBox) -&gt; <span class="prelude-ty">Option</span>&lt;BoundingBox&gt; {
-<a href=#114 id=114 data-nosnippet>114</a>    <span class="kw">let </span>scale = style.scale_factor();
+<a href=#114 id=114 data-nosnippet>114</a>    <span class="kw">let </span>scale = style.scale_factor(entity);
 <a href=#115 id=115 data-nosnippet>115</a>    <span class="kw">match </span>style.clip_path.get(entity) {
 <a href=#116 id=116 data-nosnippet>116</a>        <span class="prelude-val">Some</span>(ClipPath::Shape(rect)) =&gt; <span class="prelude-val">Some</span>(bounds.shrink_sides(
 <a href=#117 id=117 data-nosnippet>117</a>            rect.<span class="number">3</span>.to_pixels(bounds.w, scale),
@@ -396,7 +396,7 @@
 <a href=#396 id=396 data-nosnippet>396</a>
 <a href=#397 id=397 data-nosnippet>397</a><span class="kw">fn </span>build_clip_path(cx: <span class="kw-2">&amp;</span>Context, entity: Entity, clip_bounds: BoundingBox) -&gt; skia_safe::Path {
 <a href=#398 id=398 data-nosnippet>398</a>    <span class="kw">let </span>bounds = cx.cache.bounds.get(entity).copied().unwrap_or_default();
-<a href=#399 id=399 data-nosnippet>399</a>    <span class="kw">let </span>scale = cx.style.scale_factor();
+<a href=#399 id=399 data-nosnippet>399</a>    <span class="kw">let </span>scale = cx.style.scale_factor(entity);
 <a href=#400 id=400 data-nosnippet>400</a>    <span class="kw">let </span>radius = |value: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>LengthOrPercentage&gt;| {
 <a href=#401 id=401 data-nosnippet>401</a>        value.map(|length| length.to_pixels(bounds.w.min(bounds.h), scale)).unwrap_or_default()
 <a href=#402 id=402 data-nosnippet>402</a>    };
@@ -606,7 +606,7 @@
 <a href=#606 id=606 data-nosnippet>606</a>        <span class="kw">for </span>scale <span class="kw">in </span>[<span class="number">1.0_f32</span>, <span class="number">2.0</span>] {
 <a href=#607 id=607 data-nosnippet>607</a>            <span class="kw">for </span>transformed <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
 <a href=#608 id=608 data-nosnippet>608</a>                <span class="kw">let </span><span class="kw-2">mut </span>cx = Context::default();
-<a href=#609 id=609 data-nosnippet>609</a>                cx.style.dpi_factor = scale <span class="kw">as </span>f64;
+<a href=#609 id=609 data-nosnippet>609</a>                cx.style.set_scale_factor(Entity::root(), scale <span class="kw">as </span>f64);
 <a href=#610 id=610 data-nosnippet>610</a>                cx.cache.set_bounds(
 <a href=#611 id=611 data-nosnippet>611</a>                    Entity::root(),
 <a href=#612 id=612 data-nosnippet>612</a>                    BoundingBox { x: <span class="number">0.0</span>, y: <span class="number">0.0</span>, w: <span class="number">4000.0</span>, h: <span class="number">4000.0 </span>},

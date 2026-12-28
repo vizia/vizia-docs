@@ -678,7 +678,7 @@
 <a href=#678 id=678 data-nosnippet>678</a>    <span class="kw">let </span><span class="kw-2">mut </span>clipped = union_non_empty(own, clipped);
 <a href=#679 id=679 data-nosnippet>679</a>
 <a href=#680 id=680 data-nosnippet>680</a>    <span class="kw">if let </span><span class="prelude-val">Some</span>(Filter::Blur(radius)) = style.filter.get(entity) {
-<a href=#681 id=681 data-nosnippet>681</a>        <span class="kw">let </span>radius = radius.to_px().unwrap() * style.scale_factor() * BLUR_SUPPORT;
+<a href=#681 id=681 data-nosnippet>681</a>        <span class="kw">let </span>radius = radius.to_px().unwrap() * style.scale_factor(entity) * BLUR_SUPPORT;
 <a href=#682 id=682 data-nosnippet>682</a>        own = own.expand(radius);
 <a href=#683 id=683 data-nosnippet>683</a>        clipped = clipped.expand(radius);
 <a href=#684 id=684 data-nosnippet>684</a>        <span class="kw">if </span>is_non_empty(<span class="kw-2">&amp;</span>escaped) {
@@ -763,7 +763,7 @@
 <a href=#763 id=763 data-nosnippet>763</a>        <span class="kw">for </span>shadow <span class="kw">in </span>shadows.iter().filter(|shadow| !shadow.inset) {
 <a href=#764 id=764 data-nosnippet>764</a>            <span class="kw">let </span><span class="kw-2">mut </span>shadow_bounds = original_bounds;
 <a href=#765 id=765 data-nosnippet>765</a>
-<a href=#766 id=766 data-nosnippet>766</a>            <span class="kw">let </span>scale_factor = style.scale_factor();
+<a href=#766 id=766 data-nosnippet>766</a>            <span class="kw">let </span>scale_factor = style.scale_factor(entity);
 <a href=#767 id=767 data-nosnippet>767</a>
 <a href=#768 id=768 data-nosnippet>768</a>            <span class="kw">let </span>x = shadow.x_offset.to_px().unwrap() * scale_factor;
 <a href=#769 id=769 data-nosnippet>769</a>            <span class="kw">let </span>y = shadow.y_offset.to_px().unwrap() * scale_factor;
@@ -793,14 +793,14 @@
 <a href=#793 id=793 data-nosnippet>793</a>        style.outline_width.get_resolved(entity, <span class="kw-2">&amp;</span>style.custom_length_props)
 <a href=#794 id=794 data-nosnippet>794</a>    {
 <a href=#795 id=795 data-nosnippet>795</a>        outline_bounds = outline_bounds
-<a href=#796 id=796 data-nosnippet>796</a>            .expand(outline_width.to_pixels(layout_bounds.diagonal(), style.scale_factor()));
+<a href=#796 id=796 data-nosnippet>796</a>            .expand(outline_width.to_pixels(layout_bounds.diagonal(), style.scale_factor(entity)));
 <a href=#797 id=797 data-nosnippet>797</a>    }
 <a href=#798 id=798 data-nosnippet>798</a>
 <a href=#799 id=799 data-nosnippet>799</a>    <span class="kw">if let </span><span class="prelude-val">Some</span>(outline_offset) =
 <a href=#800 id=800 data-nosnippet>800</a>        style.outline_offset.get_resolved(entity, <span class="kw-2">&amp;</span>style.custom_length_props)
 <a href=#801 id=801 data-nosnippet>801</a>    {
 <a href=#802 id=802 data-nosnippet>802</a>        outline_bounds = outline_bounds
-<a href=#803 id=803 data-nosnippet>803</a>            .expand(outline_offset.to_pixels(layout_bounds.diagonal(), style.scale_factor()));
+<a href=#803 id=803 data-nosnippet>803</a>            .expand(outline_offset.to_pixels(layout_bounds.diagonal(), style.scale_factor(entity)));
 <a href=#804 id=804 data-nosnippet>804</a>    }
 <a href=#805 id=805 data-nosnippet>805</a>
 <a href=#806 id=806 data-nosnippet>806</a>    layout_bounds.union(<span class="kw-2">&amp;</span>outline_bounds)
@@ -1352,7 +1352,7 @@
 <a href=#1352 id=1352 data-nosnippet>1352</a>        }
 <a href=#1353 id=1353 data-nosnippet>1353</a>
 <a href=#1354 id=1354 data-nosnippet>1354</a>        <span class="kw">let </span><span class="kw-2">mut </span>cx = Context::default();
-<a href=#1355 id=1355 data-nosnippet>1355</a>        cx.style.dpi_factor = scale;
+<a href=#1355 id=1355 data-nosnippet>1355</a>        cx.style.set_scale_factor(Entity::root(), scale);
 <a href=#1356 id=1356 data-nosnippet>1356</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(size) = image_size {
 <a href=#1357 id=1357 data-nosnippet>1357</a>            <span class="kw">for </span>(name, color) <span class="kw">in
 <a href=#1358 id=1358 data-nosnippet>1358</a>                </span>[(<span class="string">"image.png"</span>, skia_safe::Color::RED), (<span class="string">"blue.png"</span>, skia_safe::Color::BLUE)]
@@ -1429,7 +1429,7 @@
 <a href=#1429 id=1429 data-nosnippet>1429</a>        scale: f64,
 <a href=#1430 id=1430 data-nosnippet>1430</a>    ) -&gt; <span class="kw">impl </span>Fn(usize, usize) -&gt; [u8; <span class="number">4</span>] {
 <a href=#1431 id=1431 data-nosnippet>1431</a>        <span class="kw">let </span><span class="kw-2">mut </span>cx = Context::default();
-<a href=#1432 id=1432 data-nosnippet>1432</a>        cx.style.dpi_factor = scale;
+<a href=#1432 id=1432 data-nosnippet>1432</a>        cx.style.set_scale_factor(Entity::root(), scale);
 <a href=#1433 id=1433 data-nosnippet>1433</a>        cx.add_stylesheet(<span class="macro">include_str!</span>(<span class="string">"../../resources/themes/default_layout.css"</span>)).unwrap();
 <a href=#1434 id=1434 data-nosnippet>1434</a>        cx.add_stylesheet(<span class="kw">crate</span>::util::CSS::from_string(css)).unwrap();
 <a href=#1435 id=1435 data-nosnippet>1435</a>        <span class="kw">let </span>probe = Svg::new(<span class="kw-2">&amp;mut </span>cx, svg).class(<span class="string">"probe"</span>).entity();
@@ -2596,7 +2596,7 @@
 <a href=#2596 id=2596 data-nosnippet>2596</a>    <span class="kw">fn </span>blur_backend(cx: Context, scale: f64, width: f32, height: f32) -&gt; BackendContext {
 <a href=#2597 id=2597 data-nosnippet>2597</a>        <span class="kw">let </span><span class="kw-2">mut </span>backend = BackendContext::new(cx);
 <a href=#2598 id=2598 data-nosnippet>2598</a>        backend.<span class="number">0</span>.windows.insert(Entity::root(), WindowState::default());
-<a href=#2599 id=2599 data-nosnippet>2599</a>        backend.set_scale_factor(scale);
+<a href=#2599 id=2599 data-nosnippet>2599</a>        backend.set_scale_factor(Entity::root(), scale);
 <a href=#2600 id=2600 data-nosnippet>2600</a>        backend.set_window_size(Entity::root(), width * scale <span class="kw">as </span>f32, height * scale <span class="kw">as </span>f32);
 <a href=#2601 id=2601 data-nosnippet>2601</a>        backend.process_visual_updates();
 <a href=#2602 id=2602 data-nosnippet>2602</a>        backend
